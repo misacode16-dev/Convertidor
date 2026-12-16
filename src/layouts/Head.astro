@@ -1,0 +1,72 @@
+---
+import { SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE, SITE_URL, OG_IMAGE } from '../config/site';
+
+const {
+  title = `${SITE_NAME} — ${SITE_TAGLINE}`,
+  description = SITE_DESCRIPTION,
+  image = OG_IMAGE,
+  url = SITE_URL,
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = image,
+  ogType = "website",
+  twitterTitle = title,
+  twitterDescription = description,
+  twitterImage = image,
+  alt = title,
+  noindex = false,
+  structuredData = null,
+  preloadImage = null,
+} = Astro.props;
+
+const absolute = (path) => (path?.startsWith('http') ? path : new URL(path, SITE_URL).href);
+---
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta
+  name="robots"
+  content={noindex
+    ? "noindex, follow"
+    : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+  }
+/>
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={ogTitle || title} />
+<meta property="og:description" content={ogDescription || description} />
+<meta property="og:image" content={absolute(ogImage || image)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={alt} />
+<meta property="og:url" content={url} />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:site_name" content={SITE_NAME} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={twitterTitle || title} />
+<meta name="twitter:description" content={twitterDescription || description} />
+<meta name="twitter:image" content={absolute(twitterImage || image)} />
+<meta name="twitter:image:alt" content={alt} />
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta name="theme-color" content="#0058be" />
+
+{preloadImage && (
+  <link rel="preload" as="image" href={preloadImage} />
+)}
+
+{
+  Array.isArray(structuredData) ? (
+    structuredData.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))
+  ) : (
+    structuredData && (
+      <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    )
+  )
+}

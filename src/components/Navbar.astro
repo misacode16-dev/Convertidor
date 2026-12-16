@@ -1,0 +1,122 @@
+---
+import { Menu, X, Sparkles } from '@lucide/astro';
+import { SITE_NAME } from '../config/site';
+
+const links = [
+  { href: '/convertidores', label: 'Convertidores' },
+  { href: '/convertidores/comprimir-imagenes', label: 'Comprimir' },
+  { href: '/convertidores/jpg-a-png', label: 'JPG a PNG' },
+];
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => current === href;
+
+const linkActive = 'text-label-lg text-brand';
+const linkInactive = 'text-label-lg text-muted hover:text-[#0058be] transition-colors';
+---
+<header class="fixed top-0 left-0 right-0 z-[100] bg-card border-b border-line">
+  <nav class="max-w-5xl mx-auto h-[72px] px-6 flex justify-between items-center">
+
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2.5" aria-label={`${SITE_NAME}, inicio`}>
+      <span class="w-8 h-8 rounded-lg bg-brand-strong text-on-brand-strong flex items-center justify-center">
+        <Sparkles class="w-5 h-5" />
+      </span>
+      <span class="text-headline-sm text-ink tracking-tight">{SITE_NAME}</span>
+    </a>
+
+    <!-- Menú escritorio -->
+    <div class="hidden md:flex items-center gap-8">
+      {links.map((l) => (
+        <a
+          class={isActive(l.href) ? linkActive : linkInactive}
+          href={l.href}
+          aria-current={isActive(l.href) ? 'page' : undefined}
+        >{l.label}</a>
+      ))}
+      <a
+        class="inline-flex items-center px-4 py-2 rounded-xl bg-brand-soft text-on-brand text-label-lg hover:bg-[#0058be] hover:text-white transition-colors"
+        href="/"
+      >Inicio</a>
+    </div>
+
+    <!-- Botón móvil -->
+    <button
+      id="menu-btn"
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="md:hidden p-2 rounded-lg text-muted hover:text-[#0058be] hover:bg-subtle transition-colors">
+      <Menu id="icon-menu" class="w-5 h-5" />
+      <X id="icon-close" class="w-5 h-5 hidden" />
+    </button>
+  </nav>
+
+  <!-- Menú móvil -->
+  <div
+    id="mobile-menu"
+    class="fixed top-[72px] left-0 w-full bg-card border-b border-line md:hidden z-[99] opacity-0 -translate-y-2 pointer-events-none transition-all duration-300 ease-in-out">
+    <div class="flex flex-col px-6 py-6 space-y-5">
+      {links.map((l) => (
+        <a
+          class={isActive(l.href) ? linkActive : linkInactive}
+          href={l.href}
+          aria-current={isActive(l.href) ? 'page' : undefined}
+        >{l.label}</a>
+      ))}
+      <a
+        class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-brand-soft text-on-brand text-label-lg hover:bg-[#0058be] hover:text-white transition-colors"
+        href="/"
+      >Inicio</a>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("menu-btn");
+    const menu = document.getElementById("mobile-menu");
+    const iconMenu = document.getElementById("icon-menu");
+    const iconClose = document.getElementById("icon-close");
+
+    if (!btn || !menu || !iconMenu || !iconClose) return;
+
+    let isOpen = false;
+
+    function updateMenu(open) {
+      isOpen = open;
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+      menu.classList.toggle("opacity-0", !open);
+      menu.classList.toggle("-translate-y-2", !open);
+      menu.classList.toggle("pointer-events-none", !open);
+      menu.classList.toggle("opacity-100", open);
+      menu.classList.toggle("translate-y-0", open);
+      iconMenu.classList.toggle("hidden", open);
+      iconClose.classList.toggle("hidden", !open);
+    }
+
+    function closeMenu() { updateMenu(false); }
+
+    btn.addEventListener("click", () => { updateMenu(!isOpen); });
+
+    menu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    window.addEventListener("scroll", () => {
+      if (isOpen) closeMenu();
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen) { closeMenu(); }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (isOpen && !menu.contains(e.target) && !btn.contains(e.target)) {
+        closeMenu();
+      }
+    });
+  });
+</script>

@@ -1,0 +1,185 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ImageTool from '../../components/ImageTool.astro';
+import StepCard from '../../components/StepCard.astro';
+import Faq from '../../components/Faq.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { MAX_FILES, MAX_FILE_BYTES } from '../../lib/limits';
+import { SITE_NAME, absoluteUrl } from '../../config/site';
+import { ShieldCheck } from '@lucide/astro';
+
+const url = absoluteUrl('/convertidores/comprimir-imagenes');
+const maxMb = MAX_FILE_BYTES / 1024 / 1024;
+
+const title = 'Comprimir imágenes online gratis · Sin subir archivos';
+const description =
+  'Reduce el peso de tus imágenes JPG, PNG, WebP y AVIF sin subirlas a ningún servidor. Hasta 10 archivos de 50 MB, gratis y sin límite de usos.';
+
+const steps = [
+  {
+    number: 1,
+    title: 'Sube tus imágenes',
+    description: `Arrastra hasta ${MAX_FILES} archivos JPG, PNG, WebP o AVIF, de hasta ${maxMb} MB cada uno.`,
+  },
+  {
+    number: 2,
+    title: 'Elige el nivel',
+    description:
+      'Empieza por «Equilibrada». Si necesitas más ahorro, baja el deslizador y comprueba el resultado.',
+  },
+  {
+    number: 3,
+    title: 'Descarga y comprueba',
+    description:
+      'Verás el peso antes y después de cada archivo, con el porcentaje exacto que has ahorrado.',
+  },
+];
+
+const faq = [
+  {
+    q: '¿Cuánto peso puedo ahorrar?',
+    a: 'En fotografías JPG con el nivel equilibrado es habitual reducir entre un 60% y un 80% sin que la diferencia se aprecie a simple vista. En PNG el ahorro es menor y mucho más variable, porque la compresión se hace sin pérdida: en gráficos, logotipos y capturas con colores planos puede superar el 50%, mientras que en fotografías con mucho ruido apenas baja un 1% o un 2%. La herramienta te muestra el porcentaje real de cada archivo, no una estimación.',
+  },
+  {
+    q: '¿Se pierde calidad al comprimir?',
+    a: 'Depende del formato. En JPG, WebP y AVIF sí, porque se recomprime con pérdida: el deslizador controla cuánta. En PNG no se pierde nada, porque se usa oxipng, que reorganiza los datos del archivo sin modificar ni un píxel.',
+  },
+  {
+    q: '¿Qué nivel de compresión debo elegir?',
+    a: 'El nivel equilibrado (80%) es el punto donde la pérdida deja de notarse en la mayoría de fotografías. Usa «Ligera» (90%) si la imagen va a imprimirse o contiene texto, y «Máxima» (65%) solo cuando el peso sea el problema principal y la imagen vaya a verse en pantalla pequeña.',
+  },
+  {
+    q: '¿Por qué mi PNG apenas ha bajado de peso?',
+    a: 'Porque el PNG se comprime sin pérdida y hay un límite físico a lo que se puede apretar sin tocar los píxeles. Si el archivo ya estaba optimizado, la herramienta lo detecta y te devuelve el original en lugar de uno más grande. Para reducir mucho un PNG, lo eficaz es convertirlo a WebP, que conserva la transparencia.',
+  },
+  {
+    q: '¿Mis imágenes se suben a algún servidor?',
+    a: 'No. Todo el proceso ocurre dentro de tu navegador mediante WebAssembly, así que los archivos no salen de tu dispositivo en ningún momento. Una vez cargada la página, la herramienta sigue funcionando aunque desconectes internet.',
+  },
+  {
+    q: '¿Hay límite de imágenes o de usos?',
+    a: `Hasta ${MAX_FILES} imágenes por tanda y ${maxMb} MB por archivo, pero no hay límite de tandas ni de usos, y no hace falta registrarse. Si comprimes varias a la vez, puedes descargarlas juntas en un .zip.`,
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Comprimir imágenes',
+    url,
+    description,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requiere un navegador con WebAssembly',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Convertidores', item: absoluteUrl('/convertidores') },
+      { '@type': 'ListItem', position: 3, name: 'Comprimir imágenes', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<Layout title={`${title} · ${SITE_NAME}`} description={description} url={url} structuredData={structuredData}>
+  <main class="flex-1 w-full max-w-[960px] mx-auto px-4 sm:px-6 pt-[calc(72px+2rem)] pb-12 space-y-12">
+
+    <Breadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        { label: 'Convertidores', href: '/convertidores' },
+        { label: 'Comprimir imágenes' },
+      ]}
+    />
+
+    <section class="text-center flex flex-col items-center gap-3 max-w-2xl mx-auto">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft text-brand text-label-md border border-line">
+        <ShieldCheck class="w-[15px] h-[15px]" />
+        Se procesa en tu navegador · Sin registro · Sin límite de usos
+      </span>
+      <h1 class="text-headline-hero text-ink">Comprimir imágenes</h1>
+      <p class="text-body-lg text-muted">
+        Reduce el peso de tus archivos JPG, PNG, WebP y AVIF manteniendo la nitidez. Verás el ahorro exacto de cada imagen.
+      </p>
+    </section>
+
+    <ImageTool
+      mode="compress"
+      sources={['jpg', 'png', 'webp', 'avif']}
+      showQuality={true}
+      showLevels={true}
+      title="Arrastra y suelta tus imágenes aquí"
+      buttonLabel="Subir imágenes"
+    />
+
+    <AdSlot format="horizontal" slot="compress-top" />
+
+    <section class="space-y-5">
+      <h2 class="text-headline-md text-ink text-center">Cómo comprimir imágenes en 3 pasos</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {steps.map((step) => (
+          <StepCard number={step.number} title={step.title} description={step.description} />
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <article class="space-y-2">
+        <h2 class="text-headline-sm text-ink">Cada formato se comprime de una forma distinta</h2>
+        <p class="text-body-md text-muted">
+          No todas las imágenes se aprietan igual, y conviene saberlo para no esperar resultados que no van a llegar.
+          En JPG, WebP y AVIF la compresión es con pérdida: el deslizador decide cuánta información se descarta, y por eso
+          el ahorro puede ser enorme. En PNG no hay ajuste de calidad posible, así que aquí se recomprime con oxipng,
+          que reorganiza los datos internos del archivo sin tocar un solo píxel. Cuánto baje depende por completo
+          de la imagen: en gráficos y capturas con colores planos el recorte puede ser grande, y en fotografías con
+          mucho detalle casi inapreciable. Lo que no cambia nunca es el resultado: la imagen sale idéntica a la original.
+        </p>
+      </article>
+
+      <article class="space-y-2">
+        <h2 class="text-headline-sm text-ink">Qué nivel elegir según para qué sea la imagen</h2>
+        <p class="text-body-md text-muted">
+          Para una web, el nivel equilibrado al 80% es el estándar: nadie nota la diferencia y el ahorro es sustancial.
+          Para imprimir o para imágenes con texto, sube a «Ligera» (90%), porque la compresión con pérdida ensucia los
+          bordes nítidos antes que cualquier otra cosa. Reserva «Máxima» (65%) para cuando el peso sea el verdadero
+          problema y la imagen vaya a verse pequeña: a partir de ahí empiezan a aparecer bloques visibles en cielos,
+          degradados y zonas de color uniforme.
+        </p>
+      </article>
+
+      <article class="space-y-2">
+        <h2 class="text-headline-sm text-ink">Cuando comprimir no basta, cambia de formato</h2>
+        <p class="text-body-md text-muted">
+          Si un PNG sigue pesando demasiado después de comprimirlo, el problema no es la compresión sino el formato.
+          Pasarlo a <a class="text-brand font-semibold hover:underline" href="/convertidores/png-a-webp">WebP</a> conserva
+          la transparencia y suele reducir el peso entre un 60% y un 80%, muy por encima de lo que cualquier compresor
+          sin pérdida puede conseguir. Y si la imagen no tiene transparencia,
+          <a class="text-brand font-semibold hover:underline" href="/convertidores/png-a-jpg">convertirla a JPG</a>
+          es el camino más corto para que quepa en un formulario o en un correo.
+        </p>
+      </article>
+    </section>
+
+    <Faq items={faq} />
+
+    <AdSlot format="horizontal" slot="compress-bottom" />
+
+  </main>
+</Layout>

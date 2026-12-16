@@ -1,11 +1,55 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Hero from '../Home/Hero.astro';
+import Converter from '../Home/Converter.astro';
+import Tools from '../Home/Tools.astro';
+import Advantages from '../Home/Advantages.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, absoluteUrl } from '../config/site';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const url = absoluteUrl('/');
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url,
+    description: SITE_DESCRIPTION,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    url,
+    description: SITE_DESCRIPTION,
+    inLanguage: 'es',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: SITE_NAME,
+    url,
+    description: SITE_DESCRIPTION,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requiere un navegador con WebAssembly',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  },
+];
 ---
-
-<Layout>
-	<Welcome />
+<Layout
+  title={`${SITE_NAME} — ${SITE_TAGLINE}`}
+  description={SITE_DESCRIPTION}
+  url={url}
+  structuredData={structuredData}
+>
+  <main class="flex-1 w-full max-w-[960px] mx-auto px-4 sm:px-6 pt-28 sm:pt-32 pb-10 sm:pb-14 space-y-12 sm:space-y-16">
+    <Hero />
+    <Converter />
+    <AdSlot format="horizontal" slot="home-top" />
+    <Tools />
+    <Advantages />
+  </main>
 </Layout>

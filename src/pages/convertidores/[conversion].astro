@@ -1,0 +1,215 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ImageTool from '../../components/ImageTool.astro';
+import StepCard from '../../components/StepCard.astro';
+import Faq from '../../components/Faq.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { converters, getConverter, type Converter } from '../../data/converters';
+import { FORMATS } from '../../lib/formats';
+import { MAX_FILES, MAX_FILE_BYTES } from '../../lib/limits';
+import { SITE_NAME, absoluteUrl } from '../../config/site';
+import { ShieldCheck, ArrowRight, ChevronRight } from '@lucide/astro';
+
+export function getStaticPaths() {
+  return converters.map((converter) => ({
+    params: { conversion: converter.slug },
+    props: { converter },
+  }));
+}
+
+const { converter } = Astro.props as { converter: Converter };
+const from = FORMATS[converter.from];
+const to = FORMATS[converter.to];
+
+const url = absoluteUrl(`/convertidores/${converter.slug}`);
+const maxMb = MAX_FILE_BYTES / 1024 / 1024;
+
+const steps = [
+  {
+    number: 1,
+    title: `Sube tus archivos ${from.label}`,
+    description: `Arrastra hasta ${MAX_FILES} imágenes al recuadro o selecciónalas desde tu dispositivo. Cada una puede pesar hasta ${maxMb} MB.`,
+  },
+  {
+    number: 2,
+    title: to.hasQuality ? 'Ajusta la calidad' : 'Espera unos segundos',
+    description: to.hasQuality
+      ? `El ${to.label} admite ajuste de calidad. El 80% es el equilibrio habitual entre peso y nitidez.`
+      : `El ${to.label} no tiene ajuste de calidad: la conversión mantiene los píxeles tal cual.`,
+  },
+  {
+    number: 3,
+    title: `Descarga tu ${to.label}`,
+    description:
+      'Guarda cada archivo por separado o descárgalos todos juntos en un .zip. Nada ha salido de tu dispositivo.',
+  },
+];
+
+const related = (converter.related ?? [])
+  .map((slug) => getConverter(slug))
+  .filter((item): item is Converter => Boolean(item));
+
+const structuredData: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: converter.h1,
+    url,
+    description: converter.description,
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requiere un navegador con WebAssembly',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Convertidores', item: absoluteUrl('/convertidores') },
+      { '@type': 'ListItem', position: 3, name: converter.h1, item: url },
+    ],
+  },
+];
+
+if (converter.faq?.length) {
+  structuredData.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: converter.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+---
+
+<Layout
+  title={`${converter.title} · ${SITE_NAME}`}
+  description={converter.description}
+  url={url}
+  noindex={!converter.priority}
+  structuredData={structuredData}
+>
+  <main class="flex-1 w-full max-w-[960px] mx-auto px-4 sm:px-6 pt-[calc(72px+2rem)] pb-12 space-y-12">
+
+    <Breadcrumbs
+      items={[
+        { label: 'Inicio', href: '/' },
+        { label: 'Convertidores', href: '/convertidores' },
+        { label: `${from.label} a ${to.label}` },
+      ]}
+    />
+
+    <!-- Encabezado -->
+    <section class="text-center flex flex-col items-center gap-3 max-w-2xl mx-auto">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft text-brand text-label-md border border-line">
+        <ShieldCheck class="w-[15px] h-[15px]" />
+        Se procesa en tu navegador · Sin registro · Sin límite de usos
+      </span>
+      <h1 class="text-headline-hero text-ink">{converter.h1}</h1>
+      <p class="text-body-lg text-muted">{converter.intro}</p>
+    </section>
+
+    <!-- Herramienta -->
+    <ImageTool
+      mode="convert"
+      target={converter.to}
+      sources={[converter.from]}
+      showQuality={to.hasQuality}
+      title={`Arrastra y suelta tus archivos ${from.label} aquí`}
+      buttonLabel={`Seleccionar archivos ${from.label}`}
+    />
+
+    <AdSlot format="horizontal" slot="converter-top" />
+
+    <!-- Cómo funciona -->
+    <section class="space-y-5">
+      <h2 class="text-headline-md text-ink text-center">
+        Cómo convertir {from.label} a {to.label} en 3 pasos
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {steps.map((step) => (
+          <StepCard number={step.number} title={step.title} description={step.description} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Contenido propio -->
+    {converter.body && converter.body.length > 0 && (
+      <section class="space-y-6">
+        {converter.body.map((block) => (
+          <article class="space-y-2">
+            <h2 class="text-headline-sm text-ink">{block.heading}</h2>
+            <p class="text-body-md text-muted">{block.text}</p>
+          </article>
+        ))}
+      </section>
+    )}
+
+    <!-- Tabla comparativa -->
+    {converter.table && converter.table.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="text-headline-md text-ink">{from.label} y {to.label} comparados</h2>
+        <div class="border border-line rounded-xl bg-card overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <caption class="sr-only">Diferencias entre {from.name} y {to.name}</caption>
+            <thead>
+              <tr class="bg-subtle">
+                <th class="px-4 py-3 text-label-md text-muted font-semibold" scope="col">Característica</th>
+                <th class="px-4 py-3 text-label-lg text-ink" scope="col">{from.label}</th>
+                <th class="px-4 py-3 text-label-lg text-brand" scope="col">{to.label}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#c2c6d6]/60">
+              {converter.table.map((row) => (
+                <tr>
+                  <th class="px-4 py-3 text-body-md text-muted font-normal" scope="row">{row.label}</th>
+                  <td class="px-4 py-3 text-body-md text-ink">{row.from}</td>
+                  <td class="px-4 py-3 text-body-md text-ink">{row.to}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {converter.faq && converter.faq.length > 0 && <Faq items={converter.faq} />}
+
+    <!-- Enlaces relacionados -->
+    {related.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="text-headline-md text-ink">Conversiones relacionadas</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {related.map((item) => (
+            <a
+              class="group bg-card rounded-xl border border-line p-4 hover:border-[#0058be]/60 transition-all duration-150 flex items-center justify-between"
+              href={`/convertidores/${item.slug}`}
+            >
+              <div class="space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-subtle text-brand text-label-sm">{FORMATS[item.from].label}</span>
+                  <ArrowRight class="w-4 h-4 text-muted" />
+                  <span class="px-2 py-0.5 rounded-md bg-[#6df5e1]/40 text-on-teal-soft text-label-sm">{FORMATS[item.to].label}</span>
+                </div>
+                <h3 class="text-label-lg text-ink pt-0.5">{item.h1}</h3>
+              </div>
+              <ChevronRight class="w-5 h-5 text-muted group-hover:text-[#0058be] group-hover:translate-x-0.5 transition-all" />
+            </a>
+          ))}
+        </div>
+        <p class="text-body-md text-muted">
+          ¿Buscas otra cosa? Mira <a class="text-brand font-semibold hover:underline" href="/convertidores">todos los convertidores</a> o <a class="text-brand font-semibold hover:underline" href="/convertidores/comprimir-imagenes">comprime tus imágenes</a> sin cambiar de formato.
+        </p>
+      </section>
+    )}
+
+    <AdSlot format="horizontal" slot="converter-bottom" />
+
+  </main>
+</Layout>

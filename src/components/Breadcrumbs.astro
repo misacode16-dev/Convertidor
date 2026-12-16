@@ -1,0 +1,29 @@
+---
+import { ChevronRight } from '@lucide/astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props as Props;
+---
+
+<nav aria-label="Ruta de navegación" class="text-label-md text-muted">
+  <ol class="flex flex-wrap items-center gap-1.5">
+    {items.map((item, index) => (
+      <li class="flex items-center gap-1.5">
+        {index > 0 && <ChevronRight class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+        {item.href ? (
+          <a class="hover:text-[#0058be] transition-colors" href={item.href}>{item.label}</a>
+        ) : (
+          <span class="text-ink" aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

@@ -1,0 +1,25 @@
+---
+import { BadgeCheck, Lock, Zap } from '@lucide/astro';
+
+const advantages = [
+  { icon: BadgeCheck, title: 'Sin perder calidad',     desc: 'Conserva la nitidez y los detalles originales de cada imagen.',          color: 'text-brand' },
+  { icon: Lock,       title: '100% privado',           desc: 'Tus archivos se procesan en tu navegador y nunca salen de tu equipo.',   color: 'text-[#006b5f]' },
+  { icon: Zap,        title: 'Conversión al instante', desc: 'Sin colas de espera ni registros. Arrastra, convierte y descarga.',      color: 'text-brand' },
+];
+---
+<section id="ventajas" class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2 scroll-mt-24">
+  {advantages.map((a) => {
+    const Icon = a.icon;
+    return (
+      <div class="flex items-start gap-3.5 p-4 rounded-xl bg-[#eff4ff]/60">
+        <div class={`w-10 h-10 rounded-lg bg-card ${a.color} flex items-center justify-center shrink-0 border border-line`}>
+          <Icon class="w-6 h-6" />
+        </div>
+        <div class="space-y-1">
+          <h3 class="text-label-lg text-ink">{a.title}</h3>
+          <p class="text-body-sm text-muted">{a.desc}</p>
+        </div>
+      </div>
+    );
+  })}
+</section>

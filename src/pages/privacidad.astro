@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_NAME, SITE_EMAIL, absoluteUrl } from '../config/site';
+
+const url = absoluteUrl('/privacidad');
+const updated = '15 de diciembre de 2026';
+---
+<Layout
+  title={`Política de privacidad · ${SITE_NAME}`}
+  description={`Cómo trata ${SITE_NAME} tus imágenes y tus datos. Las imágenes se procesan en tu navegador y no se suben a ningún servidor.`}
+  url={url}
+>
+  <main class="flex-1 w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-[calc(72px+2rem)] pb-12 space-y-8">
+
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Privacidad' }]} />
+
+    <header class="space-y-2">
+      <h1 class="text-headline-hero text-ink">Política de privacidad</h1>
+      <p class="text-body-md text-muted">Última actualización: {updated}</p>
+    </header>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Tus imágenes no salen de tu dispositivo</h2>
+      <p class="text-body-md text-muted">
+        Es lo más importante de esta página, así que va primero. Todas las herramientas de {SITE_NAME} funcionan íntegramente dentro de tu navegador mediante WebAssembly. Cuando arrastras una imagen,
+        el archivo se lee en la memoria de tu propio equipo, se procesa ahí y el resultado se te ofrece
+        para descargar desde ahí mismo. En ningún momento se envía a un servidor nuestro ni de terceros.
+      </p>
+      <p class="text-body-md text-muted">
+        No hace falta que nos creas: puedes comprobarlo tú mismo. Abre cualquier herramienta, espera a que
+        cargue la página y desconecta internet. Seguirá convirtiendo y comprimiendo con normalidad.
+        También puedes abrir la pestaña «Red» de las herramientas de desarrollo de tu navegador y ver que
+        al convertir no se produce ninguna subida.
+      </p>
+      <p class="text-body-md text-muted">
+        Como consecuencia directa, no almacenamos tus imágenes, no las conservamos durante un tiempo,
+        no las analizamos y no las usamos para entrenar nada. No podemos: nunca llegan a nosotros.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Qué datos recogemos</h2>
+      <p class="text-body-md text-muted">
+        No pedimos registro, no hay cuentas de usuario y no recogemos nombres, direcciones de correo ni
+        números de teléfono. Tampoco usamos cookies propias de seguimiento ni almacenamos nada en tu
+        navegador para identificarte.
+      </p>
+      <p class="text-body-md text-muted">
+        Al visitar cualquier web, el servidor que la sirve registra datos técnicos básicos (dirección IP,
+        tipo de navegador, fecha y hora de la petición) por motivos de seguridad y funcionamiento. Este
+        sitio se aloja en Cloudflare Pages, que trata esos registros como proveedor de alojamiento.
+      </p>
+      <p class="text-body-md text-muted">
+        Las tipografías del sitio están alojadas en nuestro propio dominio, no en un servicio externo, así
+        que tu navegador no comunica tu dirección IP a Google ni a ningún otro tercero al cargar la página.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Publicidad</h2>
+      <p class="text-body-md text-muted">
+        En este momento el sitio no muestra anuncios. Si en el futuro se incorpora publicidad, los
+        proveedores correspondientes podrán usar cookies o identificadores para mostrar anuncios y medir su
+        rendimiento. Antes de activarla, esta página se actualizará indicando qué proveedores intervienen y
+        qué datos tratan, y se habilitará el mecanismo de consentimiento que la normativa exija. En
+        cualquier caso, eso no afectaría a tus imágenes: seguirían procesándose solo en tu dispositivo.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Tus derechos</h2>
+      <p class="text-body-md text-muted">
+        Puedes solicitar acceso, rectificación o supresión de cualquier dato personal que pudiéramos tener,
+        así como oponerte a su tratamiento. En la práctica no disponemos de datos personales tuyos que
+        podamos devolver o borrar, precisamente porque no los recogemos. Si tienes cualquier duda, escribe
+        a <a class="text-brand font-semibold hover:underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Cambios en esta política</h2>
+      <p class="text-body-md text-muted">
+        Si esta política cambia, se actualizará la fecha del encabezado. Los cambios relevantes, como la
+        incorporación de publicidad o de herramientas de analítica, se indicarán de forma expresa.
+      </p>
+    </section>
+
+  </main>
+</Layout>

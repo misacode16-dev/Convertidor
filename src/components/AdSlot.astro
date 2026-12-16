@@ -1,0 +1,28 @@
+---
+/**
+ * Hueco reservado para un anuncio.
+ *
+ * Hoy no renderiza nada visible, pero ya ocupa su altura definitiva: así,
+ * cuando se activen los anuncios, el contenido no se desplazará de golpe
+ * (eso es lo que Google mide como CLS y penaliza en Core Web Vitals).
+ *
+ * Para activarlos más adelante solo hay que tocar este archivo: añadir el
+ * script de AdSense en Head.astro y la unidad <ins class="adsbygoogle"> aquí.
+ */
+
+interface Props {
+  /** horizontal: banner ancho. rectangle: bloque dentro del contenido. */
+  format?: 'horizontal' | 'rectangle';
+  /** Etiqueta interna para identificar la posición cuando se configuren. */
+  slot?: string;
+}
+
+const { format = 'horizontal', slot = '' } = Astro.props as Props;
+
+const heights: Record<string, string> = {
+  horizontal: 'min-h-[90px] md:min-h-[90px]',
+  rectangle: 'min-h-[250px]',
+};
+---
+
+<div class={`ad-slot w-full ${heights[format]}`} data-ad-slot={slot} aria-hidden="true"></div>

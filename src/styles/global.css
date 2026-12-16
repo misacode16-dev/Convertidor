@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Fuentes autoalojadas: evitan dos conexiones bloqueantes a Google Fonts
+   y que el navegador del visitante envíe su IP a un tercero. */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@theme {
+  --font-heading: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { min-height: 100%; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 0;
+  margin: 0 auto;
+  color: black;
+  max-width: 1400px;
+  font-family: "Inter Variable", "Inter", system-ui, sans-serif;
+}
+
+a { text-decoration: none; }
+
+main { flex: 1; }
+
+/* Tipografía */
+.text-headline-hero {
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+@media (min-width: 640px) {
+  .text-headline-hero { font-size: 36px; line-height: 44px; }
+}
+.text-headline-md {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+.text-headline-sm {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+.text-body-lg { font-size: 16px; line-height: 24px; }
+.text-body-md { font-size: 14px; line-height: 20px; }
+.text-body-sm { font-size: 13px; line-height: 18px; }
+.text-label-lg { font-size: 14px; line-height: 20px; font-weight: 600; }
+.text-label-md { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.01em; }
+.text-label-sm { font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.04em; }
+
+/* Colores (repetidos 3+ veces en distintos componentes) */
+.bg-brand { background-color: #0058be; }
+.text-brand { color: #0058be; }
+.border-brand { border-color: #0058be; }
+.bg-brand-strong { background-color: #2170e4; }
+.text-on-brand-strong { color: #fefcff; }
+.bg-card { background-color: #ffffff; }
+.bg-page { background-color: #f8f9ff; }
+.bg-subtle { background-color: #eff4ff; }
+.bg-soft { background-color: #eff4ff; }
+.text-ink { color: #0d1c2e; }
+.text-muted { color: #424754; }
+.border-line { border-color: #c2c6d6; }
+.bg-brand-soft { background-color: #d8e2ff; }
+.text-on-brand { color: #001a42; }
+.bg-teal { background-color: #006b5f; }
+.text-teal { color: #006b5f; }
+.bg-teal-soft { background-color: #6df5e1; }
+.text-on-teal-soft { color: #00413a; }
+.bg-danger-soft { background-color: #ffdad6; }
+.text-danger { color: #ba1a1a; }
+
+/* Deslizador de calidad */
+input[type="range"] { accent-color: #0058be; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

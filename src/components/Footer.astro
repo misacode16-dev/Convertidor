@@ -1,0 +1,22 @@
+---
+import { SITE_NAME, SITE_YEAR } from '../config/site';
+
+const links = [
+  { href: '/convertidores', label: 'Convertidores' },
+  { href: '/privacidad', label: 'Privacidad' },
+  { href: '/terminos', label: 'Términos' },
+  { href: '/cookies', label: 'Cookies' },
+];
+---
+<footer class="bg-page border-t border-line mt-auto">
+  <div class="flex flex-col sm:flex-row justify-between items-center w-full max-w-5xl mx-auto px-6 py-6 gap-4">
+    <p class="text-body-sm text-muted">
+      ©2026. Tus imágenes se procesan en tu navegador y nunca se suben a un servidor.
+    </p>
+    <nav class="flex flex-wrap items-center justify-center gap-6" aria-label="Enlaces del pie de página">
+      {links.map((l) => (
+        <a class="text-label-md text-muted hover:text-[#0d1c2e] transition-colors" href={l.href}>{l.label}</a>
+      ))}
+    </nav>
+  </div>
+</footer>

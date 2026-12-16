@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { converters } from '../data/converters';
+import { FORMATS } from '../lib/formats';
+import { SITE_NAME } from '../config/site';
+import { ArrowRight } from '@lucide/astro';
+
+const featured = converters.filter((c) => c.priority).slice(0, 6);
+---
+<Layout
+  title={`Página no encontrada · ${SITE_NAME}`}
+  description="La página que buscas no existe. Estas son las herramientas más usadas."
+  noindex={true}
+>
+  <main class="flex-1 w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-[calc(72px+3rem)] pb-16 space-y-8 text-center">
+
+    <div class="space-y-3">
+      <p class="text-headline-md text-brand">404</p>
+      <h1 class="text-headline-hero text-ink">Esta página no existe</h1>
+      <p class="text-body-lg text-muted">
+        Puede que el enlace esté mal escrito o que la herramienta haya cambiado de dirección.
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-strong text-on-brand-strong text-label-lg hover:bg-brand transition-colors"
+        href="/convertidores"
+      >
+        Ver todos los convertidores
+        <ArrowRight class="w-5 h-5" />
+      </a>
+      <a
+        class="inline-flex items-center px-6 py-3 rounded-xl bg-brand-soft text-on-brand text-label-lg hover:bg-[#0058be] hover:text-white transition-colors"
+        href="/"
+      >Volver al inicio</a>
+    </div>
+
+    <section class="space-y-4 text-left pt-4">
+      <h2 class="text-headline-sm text-ink">Las herramientas más usadas</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {featured.map((item) => (
+          <a
+            class="bg-card rounded-xl border border-line p-4 hover:border-[#0058be]/60 transition-colors text-label-lg text-ink"
+            href={`/convertidores/${item.slug}`}
+          >{FORMATS[item.from].label} a {FORMATS[item.to].label}</a>
+        ))}
+        <a
+          class="bg-card rounded-xl border border-line p-4 hover:border-[#0058be]/60 transition-colors text-label-lg text-ink"
+          href="/convertidores/comprimir-imagenes"
+        >Comprimir imágenes</a>
+      </div>
+    </section>
+
+  </main>
+</Layout>

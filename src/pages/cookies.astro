@@ -1,0 +1,66 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_NAME, SITE_EMAIL, absoluteUrl } from '../config/site';
+
+const url = absoluteUrl('/cookies');
+const updated = '15 de diciembre de 2025';
+---
+<Layout
+  title={`Política de cookies · ${SITE_NAME}`}
+  description={`Qué cookies usa ${SITE_NAME}. Hoy el sitio no instala cookies propias de seguimiento ni de analítica.`}
+  url={url}
+>
+  <main class="flex-1 w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-[calc(72px+2rem)] pb-12 space-y-8">
+
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Cookies' }]} />
+
+    <header class="space-y-2">
+      <h1 class="text-headline-hero text-ink">Política de cookies</h1>
+      <p class="text-body-md text-muted">Última actualización: {updated}</p>
+    </header>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Situación actual</h2>
+      <p class="text-body-md text-muted">
+        {SITE_NAME} no instala cookies propias de seguimiento, de perfilado ni de analítica. Tampoco carga
+        recursos de terceros que puedan hacerlo: las tipografías están alojadas en este mismo dominio en
+        lugar de en un servicio externo, y las herramientas no necesitan guardar nada entre visitas porque
+        todo el trabajo se hace en el momento y dentro de tu navegador.
+      </p>
+      <p class="text-body-md text-muted">
+        Por eso no verás un aviso de cookies: no hay nada que consentir.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Cookies técnicas del alojamiento</h2>
+      <p class="text-body-md text-muted">
+        El sitio se aloja en Cloudflare Pages. Cloudflare puede instalar cookies estrictamente necesarias
+        para proteger el servicio frente a abusos y ataques. Son cookies técnicas, no sirven para
+        identificarte ni para mostrarte publicidad, y la normativa no exige consentimiento previo para ellas.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Si en el futuro hay publicidad</h2>
+      <p class="text-body-md text-muted">
+        Si el sitio incorpora anuncios, los proveedores de publicidad podrán usar cookies o identificadores
+        similares para mostrar y medir los anuncios. Llegado ese momento, esta página detallará qué
+        proveedores intervienen y qué cookies instalan, y se habilitará un mecanismo de consentimiento para
+        que puedas aceptarlas o rechazarlas antes de que se activen.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Cómo gestionar las cookies</h2>
+      <p class="text-body-md text-muted">
+        Todos los navegadores permiten ver, bloquear y borrar las cookies desde sus ajustes de privacidad.
+        Bloquear las cookies técnicas del alojamiento no impide usar las herramientas de este sitio.
+        Para cualquier duda, escribe a
+        <a class="text-brand font-semibold hover:underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
+      </p>
+    </section>
+
+  </main>
+</Layout>

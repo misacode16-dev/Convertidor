@@ -1,0 +1,112 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { converters } from '../../data/converters';
+import { FORMATS, type FormatId } from '../../lib/formats';
+import { MAX_FILES, MAX_FILE_BYTES } from '../../lib/limits';
+import { SITE_NAME, absoluteUrl } from '../../config/site';
+import { ArrowRight, ChevronRight, Minimize2, ShieldCheck } from '@lucide/astro';
+
+const url = absoluteUrl('/convertidores');
+const maxMb = MAX_FILE_BYTES / 1024 / 1024;
+
+const title = 'Todos los convertidores de imágenes · Gratis y sin subir archivos';
+const description =
+  'Convierte entre JPG, PNG, WebP, AVIF, GIF, BMP y TIFF, o comprime tus imágenes. Todo en tu navegador, gratis y sin límite de usos.';
+
+// Agrupamos por formato de origen: así el listado es navegable y cada grupo
+// reparte enlaces internos hacia las páginas de convertidor.
+const order: FormatId[] = ['jpg', 'png', 'webp', 'avif', 'gif', 'bmp', 'tiff'];
+const groups = order
+  .map((id) => ({ format: FORMATS[id], items: converters.filter((c) => c.from === id) }))
+  .filter((group) => group.items.length > 0);
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    url,
+    description,
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Convertidores', item: url },
+    ],
+  },
+];
+---
+
+<Layout title={`${title} · ${SITE_NAME}`} description={description} url={url} structuredData={structuredData}>
+  <main class="flex-1 w-full max-w-[960px] mx-auto px-4 sm:px-6 pt-[calc(72px+2rem)] pb-12 space-y-10">
+
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Convertidores' }]} />
+
+    <section class="text-center flex flex-col items-center gap-3 max-w-2xl mx-auto">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft text-brand text-label-md border border-line">
+        <ShieldCheck class="w-[15px] h-[15px]" />
+        Se procesa en tu navegador · Sin registro · Sin límite de usos
+      </span>
+      <h1 class="text-headline-hero text-ink">Todos los convertidores de imágenes</h1>
+      <p class="text-body-lg text-muted">
+        {converters.length} convertidores y un compresor. Hasta {MAX_FILES} imágenes de {maxMb} MB por tanda,
+        con descarga conjunta en .zip.
+      </p>
+    </section>
+
+    <!-- Compresor destacado -->
+    <a
+      class="group block bg-card rounded-2xl border border-[#0058be]/30 p-5 sm:p-6 hover:border-[#0058be] transition-all duration-150"
+      href="/convertidores/comprimir-imagenes">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-brand-strong text-on-brand-strong flex items-center justify-center shrink-0">
+            <Minimize2 class="w-6 h-6" />
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-headline-sm text-ink">Comprimir imágenes</h3>
+            <p class="text-body-md text-muted">
+              Baja el peso de tus JPG, PNG, WebP y AVIF sin cambiar de formato.
+            </p>
+          </div>
+        </div>
+        <div class="inline-flex items-center gap-1.5 text-label-lg text-brand shrink-0 self-end sm:self-center">
+          <span>Comprimir ahora</span>
+          <ArrowRight class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+        </div>
+      </div>
+    </a>
+
+    <AdSlot format="horizontal" slot="hub-top" />
+
+    {groups.map((group) => (
+      <section class="space-y-4" id={`desde-${group.format.id}`}>
+        <h2 class="text-headline-md text-ink">Convertir desde {group.format.label}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {group.items.map((item) => (
+            <a
+              class="group bg-card rounded-xl border border-line p-4 hover:border-[#0058be]/60 transition-all duration-150 flex items-center justify-between"
+              href={`/convertidores/${item.slug}`}>
+              <div class="space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-subtle text-brand text-label-sm">{group.format.label}</span>
+                  <ArrowRight class="w-4 h-4 text-muted" />
+                  <span class="px-2 py-0.5 rounded-md bg-[#6df5e1]/40 text-on-teal-soft text-label-sm">{FORMATS[item.to].label}</span>
+                </div>
+                <h3 class="text-label-lg text-ink pt-0.5">{group.format.label} a {FORMATS[item.to].label}</h3>
+                {item.note && <p class="text-body-sm text-muted">{item.note}</p>}
+              </div>
+              <ChevronRight class="w-5 h-5 text-muted group-hover:text-[#0058be] group-hover:translate-x-0.5 transition-all" />
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+
+  </main>
+</Layout>

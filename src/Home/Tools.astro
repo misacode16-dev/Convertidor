@@ -1,0 +1,54 @@
+---
+import { ArrowRight, ChevronRight, Minimize2 } from '@lucide/astro';
+import { converters } from '../data/converters';
+import { FORMATS } from '../lib/formats';
+---
+<section id="herramientas" class="space-y-6 scroll-mt-24">
+  <h2 class="text-headline-md text-ink">Todas las herramientas y convertidores</h2>
+
+  <!-- Tarjeta destacada -->
+  <a
+    class="group block bg-card rounded-2xl border border-[#0058be]/30 p-5 sm:p-6 hover:border-[#0058be] transition-all duration-150"
+    href="/convertidores/comprimir-imagenes">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-brand-strong text-on-brand-strong flex items-center justify-center shrink-0">
+          <Minimize2 class="w-6 h-6" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-headline-sm text-ink">Comprimir imágenes</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#6df5e1]/50 text-on-teal-soft text-label-sm">Destacado</span>
+          </div>
+          <p class="text-body-md text-muted">
+            Reduce el peso de tus archivos JPG, PNG, WebP y AVIF manteniendo la nitidez original.
+          </p>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-1.5 text-label-lg text-brand shrink-0 self-end sm:self-center">
+        <span>Comprimir ahora</span>
+        <ArrowRight class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+      </div>
+    </div>
+  </a>
+
+  <!-- Grid de convertidores -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    {converters.map((c) => (
+      <a
+        class="group bg-card rounded-xl border border-line p-4 hover:border-[#0058be]/60 transition-all duration-150 flex items-center justify-between"
+        href={`/convertidores/${c.slug}`}>
+        <div class="space-y-1">
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-subtle text-brand text-label-sm">{FORMATS[c.from].label}</span>
+            <ArrowRight class="w-4 h-4 text-muted" />
+            <span class="px-2 py-0.5 rounded-md bg-[#6df5e1]/40 text-on-teal-soft text-label-sm">{FORMATS[c.to].label}</span>
+          </div>
+          <h3 class="text-label-lg text-ink pt-0.5">{FORMATS[c.from].label} a {FORMATS[c.to].label}</h3>
+          {c.note && <p class="text-body-sm text-muted">{c.note}</p>}
+        </div>
+        <ChevronRight class="w-5 h-5 text-muted group-hover:text-[#0058be] group-hover:translate-x-0.5 transition-all" />
+      </a>
+    ))}
+  </div>
+</section>

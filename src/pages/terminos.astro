@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_NAME, SITE_EMAIL, absoluteUrl } from '../config/site';
+import { MAX_FILES, MAX_FILE_BYTES } from '../lib/limits';
+
+const url = absoluteUrl('/terminos');
+const updated = '15 de diciembre de 2025';
+const maxMb = MAX_FILE_BYTES / 1024 / 1024;
+---
+<Layout
+  title={`Términos de uso · ${SITE_NAME}`}
+  description={`Condiciones de uso de las herramientas de ${SITE_NAME}: gratuitas, sin registro y sin límite de usos.`}
+  url={url}
+>
+  <main class="flex-1 w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-[calc(72px+2rem)] pb-12 space-y-8">
+
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Términos' }]} />
+
+    <header class="space-y-2">
+      <h1 class="text-headline-hero text-ink">Términos de uso</h1>
+      <p class="text-body-md text-muted">Última actualización: {updated}</p>
+    </header>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Qué es este servicio</h2>
+      <p class="text-body-md text-muted">
+        {SITE_NAME} es un conjunto de herramientas gratuitas para convertir y comprimir imágenes que se
+        ejecutan por completo en tu navegador. No hay cuentas de usuario, no hay suscripciones y no hay
+        límite en el número de veces que puedes usarlas. Los únicos límites son técnicos:
+        {MAX_FILES} imágenes por tanda y {maxMb} MB por archivo, para que tu navegador pueda procesarlas sin
+        quedarse sin memoria.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Uso permitido</h2>
+      <p class="text-body-md text-muted">
+        Puedes usar estas herramientas con fines personales o comerciales, sin necesidad de pedir permiso ni
+        de atribuir nada. Lo que no está permitido es procesar material cuyos derechos no te correspondan ni
+        contenido ilícito, así como intentar interferir en el funcionamiento del sitio o reproducirlo
+        haciéndolo pasar por propio.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Tus archivos siguen siendo tuyos</h2>
+      <p class="text-body-md text-muted">
+        No adquirimos ningún derecho sobre las imágenes que proceses, entre otras razones porque nunca
+        llegan a nuestros servidores: todo el tratamiento ocurre en tu dispositivo. Puedes consultar los
+        detalles en la <a class="text-brand font-semibold hover:underline" href="/privacidad">política de privacidad</a>.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Garantías y responsabilidad</h2>
+      <p class="text-body-md text-muted">
+        El servicio se ofrece tal cual, de forma gratuita y sin garantía de disponibilidad ni de que el
+        resultado se ajuste a un uso concreto. Conserva siempre una copia de tus originales antes de
+        convertir o comprimir: la conversión entre formatos puede implicar pérdida de calidad o de
+        características como la transparencia o la animación, y cada herramienta explica en su propia página
+        qué ocurre exactamente en ese caso.
+      </p>
+      <p class="text-body-md text-muted">
+        En la medida en que lo permita la ley aplicable, no nos hacemos responsables de la pérdida de datos
+        ni de los daños derivados del uso de estas herramientas.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Cambios y contacto</h2>
+      <p class="text-body-md text-muted">
+        Estos términos pueden actualizarse; la fecha del encabezado indica la última revisión. Para
+        cualquier consulta, escribe a
+        <a class="text-brand font-semibold hover:underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
+      </p>
+    </section>
+
+  </main>
+</Layout>
