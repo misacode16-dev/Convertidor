@@ -1,0 +1,70 @@
+---
+import { CloudUpload, Film } from '@lucide/astro';
+import { MAX_VIDEO_BYTES } from '../lib/limits';
+
+const maxMb = MAX_VIDEO_BYTES / 1024 / 1024;
+---
+
+<div class="space-y-4" data-video-tool>
+  <div class="bg-card border border-line rounded-xl p-5 space-y-1.5" data-levels-box>
+    <label class="flex items-start gap-3 cursor-pointer">
+      <input class="mt-1 w-4 h-4 accent-[#0058be]" type="checkbox" data-more />
+      <span>
+        <span class="block text-label-lg text-ink">Reducir más</span>
+        <span class="block text-body-md text-muted">Baja la resolución hasta 720p. para ahorrar mucho más peso. Si el vídeo traía muy poca tasa de bits, baja hasta 480p para que la imagen no se deshaga. Sin marcar, la herramienta conserva la nitidez.</span>
+      </span>
+    </label>
+    <p class="text-label-sm text-muted pl-7">Comprimir usa bastante procesador: es normal que el navegador avise de que la pestaña consume recursos. Mantenla abierta hasta que termine.</p>
+  </div>
+
+  <div
+    class="relative rounded-xl border-2 border-dashed border-line bg-[#f8f9ff]/50 hover:bg-subtle hover:border-[#0058be]/60 transition-all duration-200 px-6 py-12 sm:py-16 flex flex-col items-center justify-center gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0058be]"
+    data-dropzone
+    role="button"
+    tabindex="0"
+    aria-label="Seleccionar vídeo"
+  >
+    <input class="hidden" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska,.mp4,.m4v,.mov,.webm,.mkv" data-file-input />
+    <div class="w-14 h-14 rounded-2xl bg-subtle text-brand flex items-center justify-center">
+      <CloudUpload class="w-8 h-8" />
+    </div>
+    <div class="space-y-1.5 text-center max-w-lg">
+      <p class="text-headline-sm text-ink">Arrastra y suelta tu vídeo aquí</p>
+      <p class="text-body-md text-muted">Un vídeo cada vez, hasta {maxMb} MB · MP4, MOV, WebM o MKV · Se procesa en tu dispositivo, no se sube a ningún servidor</p>
+    </div>
+    <button
+      class="mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-strong text-on-brand-strong text-label-lg hover:bg-brand transition-all duration-150"
+      data-pick
+      type="button"
+    >
+      <Film class="w-5 h-5" />
+      <span>Seleccionar vídeo</span>
+    </button>
+  </div>
+
+  <p class="hidden items-start gap-2 rounded-xl bg-danger-soft text-danger px-4 py-3 text-body-md" data-alert role="alert"></p>
+
+  <div class="hidden bg-card border border-line rounded-xl p-5 space-y-4 scroll-mt-24" data-job>
+    <div class="flex items-center gap-3">
+      <span class="w-10 h-10 rounded-lg bg-subtle text-brand flex items-center justify-center shrink-0"><Film class="w-5 h-5" /></span>
+      <div class="min-w-0">
+        <p class="text-label-lg text-ink truncate" data-name></p>
+        <p class="text-label-md text-muted" data-meta></p>
+      </div>
+    </div>
+    <div class="h-2 rounded-full bg-[#e6eeff] overflow-hidden" data-bar-wrap>
+      <div class="h-full bg-brand transition-[width] duration-200" style="width:0%" data-bar></div>
+    </div>
+    <p class="text-body-md text-muted" data-status aria-live="polite"></p>
+    <div class="flex flex-wrap gap-3">
+      <button class="px-4 py-2 rounded-lg border border-line text-label-lg text-ink hover:border-[#ba1a1a] hover:text-[#ba1a1a] transition-colors" data-cancel type="button">Cancelar</button>
+      <button class="hidden items-center gap-2 px-5 py-2 rounded-lg bg-brand text-white text-label-lg hover:bg-brand-strong transition-colors [&:not(.hidden)]:inline-flex" data-download type="button"><span>Descargar MP4</span></button>
+      <button class="hidden px-4 py-2 rounded-lg border border-line text-label-lg text-muted hover:text-ink transition-colors" data-reset type="button">Comprimir otro vídeo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initVideoTools } from '../lib/video-tool';
+  initVideoTools();
+</script>

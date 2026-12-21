@@ -18,10 +18,12 @@
     "@jsquash/avif": "2.1.1",
     "@jsquash/oxipng": "2.3.0",
     "@lucide/astro": "^1.92.0",
+    "@mediabunny/aac-encoder": "^1.66.8",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",
     "fflate": "0.8.4",
     "gifenc": "1.0.3",
+    "mediabunny": "^1.66.8",
     "tailwindcss": "^4.3.5",
     "utif2": "4.1.0"
   },

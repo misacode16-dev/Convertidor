@@ -35,3 +35,6 @@ export function formatBytes(bytes: number): string {
   const decimals = i === 0 ? 0 : value >= 100 ? 0 : 1;
   return `${value.toFixed(decimals).replace('.', ',')} ${units[i]}`;
 }
+
+/** Vídeo: un archivo cada vez y hasta 200 MB. */
+export const MAX_VIDEO_BYTES = 200 * 1024 * 1024;

@@ -274,6 +274,7 @@ function setupTool(root: HTMLElement): void {
   function addFiles(list: FileList | File[]): void {
     hideAlert();
 
+    const before = jobs.length;
     const incoming = Array.from(list);
     const room = MAX_FILES - jobs.length;
     const messages: string[] = [];
@@ -310,6 +311,15 @@ function setupTool(root: HTMLElement): void {
 
     showAlerts(messages);
     refreshQueueChrome();
+
+    // Lleva la vista a los resultados para que el usuario vea el progreso y
+    // el botón de descarga sin tener que buscarlos.
+    if (jobs.length > before) {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      requestAnimationFrame(() =>
+        queueBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }),
+      );
+    }
   }
 
   // --- Eventos de la zona de arrastre -------------------------------------

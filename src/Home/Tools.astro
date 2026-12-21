@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ChevronRight, Minimize2 } from '@lucide/astro';
+import { ArrowRight, ChevronRight, Film, Minimize2 } from '@lucide/astro';
 import { converters } from '../data/converters';
 import { FORMATS } from '../lib/formats';
 ---
@@ -22,6 +22,31 @@ import { FORMATS } from '../lib/formats';
           </div>
           <p class="text-body-md text-muted">
             Reduce el peso de tus archivos JPG, PNG, WebP y AVIF manteniendo la nitidez original.
+          </p>
+        </div>
+      </div>
+      <div class="inline-flex items-center gap-1.5 text-label-lg text-brand shrink-0 self-end sm:self-center">
+        <span>Comprimir ahora</span>
+        <ArrowRight class="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+      </div>
+    </div>
+  </a>
+
+  <a
+    class="group block bg-card rounded-2xl border border-line p-5 sm:p-6 hover:border-[#0058be] transition-all duration-150"
+    href="/convertidores/comprimir-video">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-start sm:items-center gap-4">
+        <div class="w-12 h-12 rounded-xl bg-brand-strong text-on-brand-strong flex items-center justify-center shrink-0">
+          <Film class="w-6 h-6" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-headline-sm text-ink">Comprimir vídeo</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#6df5e1]/50 text-on-teal-soft text-label-sm">Nuevo</span>
+          </div>
+          <p class="text-body-md text-muted">
+            Reduce el peso de tus vídeos MP4, MOV, WebM y MKV sin subirlos a ningún servidor.
           </p>
         </div>
       </div>

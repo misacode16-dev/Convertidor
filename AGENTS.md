@@ -91,3 +91,15 @@ Documentación completa: https://docs.astro.build
 - [Páginas, rutas dinámicas y middleware](https://docs.astro.build/en/guides/routing/)
 - [Componentes Astro](https://docs.astro.build/en/basics/astro-components/)
 - [Estilos y Tailwind](https://docs.astro.build/en/guides/styling/)
+
+## Compresión de vídeo (`/convertidores/comprimir-video`)
+
+- Motor: `src/lib/video-worker.ts` (Web Worker, WebCodecs + Mediabunny, MPL-2.0); `video-compress.ts` es el cliente que lo lanza. Entrada MP4/MOV/WebM/MKV, salida siempre MP4 (H.264 + AAC). Streaming; el resultado se acumula en un `BufferTarget`.
+- Modos (`PRESETS` en el worker): `auto` (por defecto) conserva la resolución (>1080p baja a 1080p), 30 fps máx., conserva ~60 % del peso y **no** baja resolución por bits/píxel; si ahorra <10 % devuelve el original. `more` (casilla «Reducir más»): hasta 720p, conserva ~40 % y puede bajar más si los bits por píxel quedan bajo `MIN_BPP`. Medidas en múltiplos de 16.
+- **Por qué hay tope de resolución:** el codificador tiene un suelo de tasa de bits (~2 Mbps a 1080p): pidiendo menos no baja. En vídeos ya comprimidos solo bajar resolución/fps ahorra de verdad. Medido con el esquema anterior de 3 niveles (ya retirado) sobre un 1080p60 sintético: −36 % / −50 % / −73 %.
+- Si el resultado pesa ≥ original, se devuelve el original (`unchanged`).
+- AAC: se usa el del navegador; si falta, `@mediabunny/aac-encoder` se carga bajo demanda (~1,1 MB).
+- Rendimiento: sin codificador por hardware (como en el entorno de pruebas) bajar de resolución es lento (~3,5× tiempo real en 480p); no verificado en hardware real. La UI muestra tiempo restante y avisa de que Chrome puede marcar la pestaña como «consume recursos».
+- UI: `VideoTool.astro` + `src/lib/video-tool.ts`, controlador propio (1 archivo cada vez, progreso, cancelar). No comparte código con `image-tool.ts` a propósito.
+- Límite: `MAX_VIDEO_BYTES` (200 MB) en `limits.ts`. Sin WebCodecs (p. ej. Firefox Android) se muestra aviso y se desactiva la zona de carga.
+- Pendiente de decidir: descargadores de vídeo (YouTube/TikTok/Facebook/Instagram). Requieren servidor con yt-dlp; no encajan en Cloudflare Pages y tienen riesgo con AdSense.
