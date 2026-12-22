@@ -4,11 +4,11 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE_NAME, SITE_EMAIL, absoluteUrl } from '../config/site';
 
 const url = absoluteUrl('/privacidad');
-const updated = '15 de diciembre de 2026';
+const updated = '22 de diciembre de 2026';
 ---
 <Layout
   title={`Política de privacidad · ${SITE_NAME}`}
-  description={`Cómo trata ${SITE_NAME} tus imágenes y tus datos. Las imágenes se procesan en tu navegador y no se suben a ningún servidor.`}
+  description={`Cómo trata ${SITE_NAME} tus archivos y tus datos. Las imágenes, los textos y los códigos QR se procesan en tu navegador y no se suben a ningún servidor.`}
   url={url}
 >
   <main class="flex-1 w-full max-w-[760px] mx-auto px-4 sm:px-6 pt-[calc(72px+2rem)] pb-12 space-y-8">
@@ -21,21 +21,37 @@ const updated = '15 de diciembre de 2026';
     </header>
 
     <section class="space-y-3">
-      <h2 class="text-headline-sm text-ink">Tus imágenes y vídeos no salen de tu dispositivo</h2>
+      <h2 class="text-headline-sm text-ink">Tus archivos y tus datos no salen de tu dispositivo</h2>
       <p class="text-body-md text-muted">
-        Es lo más importante de esta página, así que va primero. Todas las herramientas de {SITE_NAME} funcionan íntegramente dentro de tu navegador mediante WebAssembly. Cuando arrastras una imagen o un vídeo,
+        Es lo más importante de esta página, así que va primero. Todas las herramientas de {SITE_NAME} funcionan íntegramente dentro de tu navegador mediante WebAssembly. Cuando arrastras una imagen o un vídeo, o escribes el contenido de un código QR,
         el archivo se lee en la memoria de tu propio equipo, se procesa ahí y el resultado se te ofrece
         para descargar desde ahí mismo. En ningún momento se envía a un servidor nuestro ni de terceros.
       </p>
       <p class="text-body-md text-muted">
         No hace falta que nos creas: puedes comprobarlo tú mismo. Abre cualquier herramienta, espera a que
-        cargue la página y desconecta internet. Seguirá convirtiendo y comprimiendo con normalidad.
-        También puedes abrir la pestaña «Red» de las herramientas de desarrollo de tu navegador y ver que
+        cargue la página y desconecta internet. Seguirá convirtiendo y comprimiendo con normalidad
+        (las herramientas que descargan un motor la primera vez que se usan, como el reconocimiento de texto
+        o el formato AVIF, necesitan haberlo descargado antes). También puedes abrir la pestaña «Red» de las herramientas de desarrollo de tu navegador y ver que
         al convertir no se produce ninguna subida.
       </p>
       <p class="text-body-md text-muted">
         Como consecuencia directa, no almacenamos tus imágenes, no las conservamos durante un tiempo,
         no las analizamos y no las usamos para entrenar nada. No podemos: nunca llegan a nosotros.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-headline-sm text-ink">Reconocimiento de texto (OCR) y códigos QR</h2>
+      <p class="text-body-md text-muted">
+        El reconocimiento de texto de las imágenes se hace dentro de tu navegador. La primera vez que lo usas,
+        tu navegador descarga desde esta misma web el motor de lectura y los datos del idioma elegido (entre 6 y 9 MB según los idiomas),
+        y los guarda en su almacenamiento local para no volver a descargarlos. Son archivos genéricos que no
+        contienen nada tuyo y que puedes borrar cuando quieras desde los ajustes de tu navegador. La imagen y el
+        texto extraído no salen de tu dispositivo.
+      </p>
+      <p class="text-body-md text-muted">
+        Los códigos QR se generan también en tu navegador. Lo que escribes (un enlace, la contraseña de tu WiFi,
+        un contacto…) no se envía ni se guarda en ningún sitio: queda únicamente dentro del código que descargas.
       </p>
     </section>
 

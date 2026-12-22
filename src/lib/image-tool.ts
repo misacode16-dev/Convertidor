@@ -6,8 +6,10 @@
  * el mismo script sirve para las tres pantallas sin duplicar código.
  */
 import { convertFile } from './convert-client';
-import { FORMATS, detectFormat, renameTo, type FormatId } from './formats';
+import type { VectorMode } from './encode';
+import { FORMATS, RASTER_IDS, renameTo, sniffFormat, type FormatId } from './formats';
 import { ERRORS, MAX_FILES, MAX_FILE_BYTES, ZIP_THRESHOLD, formatBytes } from './limits';
+import { svgToIco, svgToPng, type SvgWidth } from './svg';
 import { zipBlobs } from './zip';
 
 type Mode = 'convert' | 'compress';
@@ -59,19 +61,30 @@ function setupTool(root: HTMLElement): void {
   const clearButton = root.querySelector<HTMLButtonElement>('[data-clear]');
   const zipButton = root.querySelector<HTMLButtonElement>('[data-zip]');
   const alertBox = root.querySelector<HTMLElement>('[data-alert]');
-  // Ojo: los botones de nivel también llevan data-quality (su valor), así que el
-  // deslizador necesita un atributo propio o querySelector devolvería un botón.
   const slider = root.querySelector<HTMLInputElement>('[data-quality-slider]');
   const sliderValue = root.querySelector<HTMLElement>('[data-quality-value]');
   const formatChips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-format]'));
-  const levelChips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-level]'));
+  const svgChips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-svg-width]'));
+  const vectorChips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-vector-mode]'));
 
   if (!dropzone || !input || !queueBox || !queueList) return;
+
+  /** Formatos que admite esta pantalla: se comprueba al soltar, no solo en el diálogo de archivos. */
+  const allowedSources = (root.dataset.sources ? root.dataset.sources.split(',') : RASTER_IDS) as FormatId[];
+  const allowedLabels = allowedSources.map((id) => FORMATS[id].label);
+  const allowedText =
+    allowedLabels.length === 1
+      ? `archivos ${allowedLabels[0]}`
+      : `${allowedLabels.slice(0, -1).join(', ')} y ${allowedLabels[allowedLabels.length - 1]}`;
 
   let target: FormatId | '' = fixedTarget || (formatChips[0]?.dataset.format as FormatId) || '';
   let quality = Number(slider?.value ?? 80);
   let counter = 0;
   const jobs: Job[] = [];
+  let svgWidth: SvgWidth = 1024;
+  let vectorMode: VectorMode = 'logo';
+  /** A partir de este peso un SVG vectorizado suele ser una foto mal convertida. */
+  const PHOTO_SVG_BYTES = 250 * 1024;
 
   // --- Avisos -------------------------------------------------------------
 
@@ -121,30 +134,48 @@ function setupTool(root: HTMLElement): void {
 
   if (formatChips.length) paintChips();
 
-  // --- Calidad ------------------------------------------------------------
+  // --- Opciones de SVG ----------------------------------------------------
 
-  const LEVEL_ON = 'border-[#0058be] bg-[#eff4ff] text-[#0058be] font-semibold';
-  const LEVEL_OFF = 'border-[#c2c6d6] bg-[#ffffff] text-[#424754] hover:border-[#0058be] hover:text-[#0058be]';
-
-  function paintLevels(): void {
-    for (const chip of levelChips) {
-      const on = Number(chip.dataset.quality) === quality;
-      chip.className = `level-chip px-4 py-1.5 rounded-full text-[12px] leading-[16px] font-medium border transition-colors duration-150 ${on ? LEVEL_ON : LEVEL_OFF}`;
+  function paintSvgChips(): void {
+    for (const chip of svgChips) {
+      const on = chip.dataset.svgWidth === String(svgWidth);
+      chip.className = `svg-chip px-4 py-1.5 rounded-full text-label-lg border transition-all duration-150 ${on ? CHIP_ON : CHIP_OFF}`;
       chip.setAttribute('aria-pressed', String(on));
     }
   }
+  for (const chip of svgChips) {
+    chip.addEventListener('click', () => {
+      const value = chip.dataset.svgWidth as string;
+      svgWidth = value === 'original' ? 'original' : Number(value);
+      paintSvgChips();
+    });
+  }
+  paintSvgChips();
+
+  function paintVectorChips(): void {
+    for (const chip of vectorChips) {
+      const on = chip.dataset.vectorMode === vectorMode;
+      chip.className = `vector-chip text-left px-4 py-2.5 rounded-xl border transition-all duration-150 ${on ? 'bg-subtle border-brand' : 'bg-card border-line hover:border-[#727785]'}`;
+      chip.setAttribute('aria-pressed', String(on));
+    }
+  }
+  for (const chip of vectorChips) {
+    chip.addEventListener('click', () => {
+      vectorMode = chip.dataset.vectorMode as VectorMode;
+      paintVectorChips();
+    });
+  }
+  paintVectorChips();
+
+  // --- Calidad ------------------------------------------------------------
 
   function setQuality(value: number): void {
     quality = value;
     if (slider) slider.value = String(value);
     if (sliderValue) sliderValue.textContent = `${value}%`;
-    paintLevels();
   }
 
   slider?.addEventListener('input', () => setQuality(Number(slider.value)));
-  for (const chip of levelChips) {
-    chip.addEventListener('click', () => setQuality(Number(chip.dataset.quality)));
-  }
   setQuality(quality);
 
   // --- Cola ---------------------------------------------------------------
@@ -216,7 +247,10 @@ function setupTool(root: HTMLElement): void {
     const size = job.row.querySelector<HTMLElement>('[data-size]');
 
     if (size) {
-      if (unchanged) {
+      if (job.source === 'svg' || job.target === 'svg' || job.target === 'ico') {
+        // Pasar de vector a píxeles (o al revés) no tiene un «% de ahorro» con sentido.
+        size.textContent = `${formatBytes(job.file.size)} → ${formatBytes(blob.size)}`;
+      } else if (unchanged) {
         size.innerHTML = `${formatBytes(blob.size)} <span class="text-muted">· ya estaba optimizada, se conserva el original</span>`;
       } else {
         const percent = Math.round(((job.file.size - blob.size) / job.file.size) * 100);
@@ -255,14 +289,37 @@ function setupTool(root: HTMLElement): void {
 
   async function run(job: Job): Promise<void> {
     try {
+      if (job.source === 'svg') {
+        if (job.target === 'ico') {
+          markDone(job, await svgToIco(job.file));
+          return;
+        }
+        const png = await svgToPng(job.file, svgWidth);
+        if (job.target === 'png') {
+          markDone(job, png);
+          return;
+        }
+        // El resto de formatos parten del PNG ya rasterizado.
+        const raster = new File([png], renameTo(job.file.name, 'png'), { type: 'image/png' });
+        const converted = await convertFile(raster, 'png', job.target, quality);
+        markDone(job, converted.blob);
+        return;
+      }
+
       const result = await convertFile(
         job.file,
         job.source,
         job.target,
         quality,
         mode === 'compress',
+        vectorMode,
       );
       markDone(job, result.blob, result.unchanged);
+      // Un SVG de cientos de KB casi siempre viene de una fotografía: se ve
+      // posterizado y pesa más que la imagen. Mejor decirlo que dejarlo pasar.
+      if (job.target === 'svg' && result.blob.size > PHOTO_SVG_BYTES) {
+        showAlerts([`«${job.file.name}» parece una fotografía. Las fotos no se vectorizan bien: el SVG sale pesado y con aspecto de póster. Para logotipos, iconos y dibujos con pocos colores el resultado es mucho mejor.`]);
+      }
     } catch (error) {
       markFailed(job, error instanceof Error ? error.message : ERRORS.decodeFailed);
       refreshQueueChrome();
@@ -271,7 +328,7 @@ function setupTool(root: HTMLElement): void {
 
   // --- Entrada de archivos ------------------------------------------------
 
-  function addFiles(list: FileList | File[]): void {
+  async function addFiles(list: FileList | File[]): Promise<void> {
     hideAlert();
 
     const before = jobs.length;
@@ -281,6 +338,7 @@ function setupTool(root: HTMLElement): void {
 
     if (room <= 0) {
       showAlerts([ERRORS.tooManyFiles]);
+      alertBox?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
 
@@ -288,10 +346,20 @@ function setupTool(root: HTMLElement): void {
     if (incoming.length > accepted.length) messages.push(ERRORS.tooManyFiles);
 
     for (const file of accepted) {
-      const source = detectFormat(file);
+      // Se mira el contenido real: un PNG renombrado a .gif no es un GIF.
+      const source = await sniffFormat(file);
 
       if (!source) {
         messages.push(`«${file.name}»: ${ERRORS.notAnImage}`);
+        continue;
+      }
+
+      if (!allowedSources.includes(source)) {
+        messages.push(
+          allowedSources.length === 1
+            ? `«${file.name}»: este convertidor solo admite ${allowedText}, y este archivo es ${FORMATS[source].label}.`
+            : `«${file.name}»: este archivo es ${FORMATS[source].label} y aquí solo se admiten ${allowedText}.`,
+        );
         continue;
       }
 
@@ -314,8 +382,12 @@ function setupTool(root: HTMLElement): void {
 
     // Lleva la vista a los resultados para que el usuario vea el progreso y
     // el botón de descarga sin tener que buscarlos.
-    if (jobs.length > before) {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Si hay avisos se lleva la vista al aviso (queda justo encima de los resultados),
+    // para que el usuario lo vea aunque esté más abajo en la página.
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (messages.length > 0 && alertBox) {
+      requestAnimationFrame(() => alertBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }));
+    } else if (jobs.length > before) {
       requestAnimationFrame(() =>
         queueBox.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }),
       );

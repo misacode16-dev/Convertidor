@@ -6,7 +6,8 @@ const links = [
   { href: '/convertidores', label: 'Convertidores' },
   { href: '/convertidores/comprimir-imagenes', label: 'Comprimir imágenes' },
   { href: '/convertidores/comprimir-video', label: 'Comprimir vídeo' },
-  { href: '/convertidores/jpg-a-png', label: 'JPG a PNG' },
+  { href: '/generador-codigo-qr', label: 'Generador QR' },
+  { href: '/imagen-a-texto', label: 'Imagen a texto' },
 ];
 
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -27,7 +28,7 @@ const linkInactive = 'text-label-lg text-muted hover:text-[#0058be] transition-c
     </a>
 
     <!-- Menú escritorio -->
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden lg:flex items-center gap-7 whitespace-nowrap">
       {links.map((l) => (
         <a
           class={isActive(l.href) ? linkActive : linkInactive}
@@ -48,7 +49,7 @@ const linkInactive = 'text-label-lg text-muted hover:text-[#0058be] transition-c
       aria-label="Abrir menú"
       aria-expanded="false"
       aria-controls="mobile-menu"
-      class="md:hidden p-2 rounded-lg text-muted hover:text-[#0058be] hover:bg-subtle transition-colors">
+      class="lg:hidden p-2 rounded-lg text-muted hover:text-[#0058be] hover:bg-subtle transition-colors">
       <Menu id="icon-menu" class="w-5 h-5" />
       <X id="icon-close" class="w-5 h-5 hidden" />
     </button>
@@ -57,7 +58,7 @@ const linkInactive = 'text-label-lg text-muted hover:text-[#0058be] transition-c
   <!-- Menú móvil -->
   <div
     id="mobile-menu"
-    class="fixed top-[72px] left-0 w-full bg-card border-b border-line md:hidden z-[99] opacity-0 -translate-y-2 pointer-events-none transition-all duration-300 ease-in-out">
+    class="fixed top-[72px] left-0 w-full bg-card border-b border-line lg:hidden z-[99] opacity-0 -translate-y-2 pointer-events-none transition-all duration-300 ease-in-out">
     <div class="flex flex-col px-6 py-6 space-y-5">
       {links.map((l) => (
         <a

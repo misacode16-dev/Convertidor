@@ -17,7 +17,7 @@ const description = `Reduce el peso de tus vídeos MP4, MOV, WebM y MKV sin subi
 
 const steps = [
   { number: 1, title: 'Sube tu vídeo', description: `Arrastra un MP4, MOV, WebM o MKV de hasta ${maxMb} MB. Se procesa en tu dispositivo.` },
-  { number: 2, title: 'Espera unos minutos', description: 'La compresión es automática y conserva la nitidez. Si necesitas que pese aún menos, marca «Reducir más» antes de subirlo.' },
+  { number: 2, title: 'Espera unos minutos', description: 'La compresión es automática y conserva la nitidez. Si necesitas que pese aún menos, marca «Reducir más» antes de subirlo: se verá un poco menos nítido.' },
   { number: 3, title: 'Descarga el MP4', description: 'Verás el peso antes y después. Si el resultado no mejora el original, te lo decimos y conservas el tuyo.' },
 ];
 
@@ -32,11 +32,11 @@ const faq = [
   },
   {
     q: '¿Se pierde calidad?',
-    a: 'Muy poca en modo automático: se conserva la resolución (los 4K bajan a 1080p) y solo cambia que los vídeos de 60 fotogramas pasan a 30. Con «Reducir más» la resolución baja hasta 720p: en un móvil se ve bien, y en una pantalla grande se nota algo más.',
+    a: 'Casi nada si no marcas «Reducir más»: la imagen se ve igual y, como mucho, un vídeo muy fluido (60 imágenes por segundo) pasa a una fluidez normal. Con «Reducir más» el vídeo pesa mucho menos y se ve un poco menos nítido: en el móvil apenas se nota y en una pantalla grande se nota algo más.',
   },
   {
     q: '¿Por qué mi vídeo apenas ha bajado de peso?',
-    a: 'Porque ya venía muy comprimido, algo habitual en vídeos descargados de redes. Prueba a marcar «Reducir más», que baja la resolución, que es lo que más ahorra en esos casos. Si aun así el resultado pesaría más que el original, la herramienta te lo devuelve sin cambios en lugar de empeorarlo.',
+    a: 'Porque ya venía muy comprimido, algo habitual en vídeos descargados de redes. Prueba a marcar «Reducir más»: es lo que más peso quita en esos casos, a cambio de un poco menos de nitidez. Si aun así el resultado pesaría más que el original, la herramienta te lo devuelve sin cambios en lugar de empeorarlo.',
   },
   {
     q: '¿Qué formatos admite y cuál obtengo?',
@@ -125,12 +125,12 @@ const structuredData = [
       <article class="space-y-2">
         <h2 class="text-headline-sm text-ink">Automático o «Reducir más»</h2>
         <p class="text-body-md text-muted">
-          Por defecto la herramienta decide sola: mantiene la resolución de tu vídeo (los 4K y 1440p bajan a 1080p, que en
-          casi cualquier pantalla se ve igual), pasa de 60 a 30 fotogramas por segundo y aprieta la tasa de bits sin
-          estropear la imagen. Si el vídeo ya venía muy comprimido y el ahorro sería inferior al 10 %, te lo dice y
-          conservas el original. Cuando necesitas que pese todavía menos, por ejemplo para cumplir un límite de tamaño,
-          marca «Reducir más»: baja la resolución hasta 720p y ahorra bastante más, a cambio de algo menos de nitidez en
-          pantallas grandes.</p>
+          Por defecto, la herramienta lo hace todo sola: reduce el peso sin que notes la diferencia. Si tu vídeo es muy
+          grande, por ejemplo de calidad 4K, lo pasa a Full HD, que en casi cualquier pantalla se ve igual.
+          Pero si el vídeo ya estaba muy comprimido, quizá ahorre poco o nada, y entonces te dejamos el original.
+          Para esos casos está la casilla «Reducir más»: consigue que pese mucho menos, a cambio de que se vea un poco
+          menos nítido. Es lo que necesitas si el vídeo tiene que caber en un límite de tamaño, como el de WhatsApp o
+          el correo, y el efecto casi no se nota en la pantalla del móvil.</p>
       </article>
 
       <article class="space-y-2">

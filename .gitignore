@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# motor de OCR copiado desde node_modules (scripts/copy-ocr-assets.mjs)
+public/ocr/

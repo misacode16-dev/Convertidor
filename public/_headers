@@ -10,3 +10,6 @@
 /*.wasm
   Cache-Control: public, max-age=31536000, immutable
   Content-Type: application/wasm
+
+/ocr/*
+  Cache-Control: public, max-age=604800

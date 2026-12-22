@@ -1,6 +1,6 @@
 ---
 import { CloudUpload, ImagePlus, Sliders, AlertCircle, FileArchive } from '@lucide/astro';
-import { FORMATS, acceptFor, type FormatId } from '../lib/formats';
+import { FORMATS, RASTER_IDS, acceptFor, type FormatId } from '../lib/formats';
 import { MAX_FILES, MAX_FILE_BYTES } from '../lib/limits';
 
 interface Props {
@@ -16,11 +16,13 @@ interface Props {
   quality?: number;
   /** Muestra el control de calidad. */
   showQuality?: boolean;
-  /** Muestra los niveles predefinidos de compresión. */
-  showLevels?: boolean;
   title?: string;
   hint?: string;
   buttonLabel?: string;
+  /** Muestra el selector de tamaño (SVG → imagen). */
+  svgSize?: boolean;
+  /** Muestra el selector de tipo de imagen (imagen → SVG). */
+  vectorize?: boolean;
 }
 
 const {
@@ -30,23 +32,33 @@ const {
   sources,
   quality = 80,
   showQuality = true,
-  showLevels = false,
   title = 'Arrastra y suelta tus imágenes aquí',
   hint,
   buttonLabel = 'Seleccionar imágenes',
+  svgSize = false,
+  vectorize = false,
 } = Astro.props as Props;
 
-const sourceIds = sources ?? (Object.keys(FORMATS) as FormatId[]);
+const sourceIds = sources ?? RASTER_IDS;
 const accept = acceptFor(sourceIds);
 const maxMb = MAX_FILE_BYTES / 1024 / 1024;
 
 const defaultHint = `Hasta ${MAX_FILES} imágenes de ${maxMb} MB cada una · Se procesan en tu dispositivo, no se suben a ningún servidor`;
 
-const levels = [
-  { label: 'Ligera', quality: 90 },
-  { label: 'Equilibrada', quality: 80 },
-  { label: 'Máxima', quality: 65 },
+const svgWidths = [
+  { value: '512', label: '512 px' },
+  { value: '1024', label: '1024 px' },
+  { value: '2048', label: '2048 px' },
+  { value: '4096', label: '4096 px' },
+  { value: 'original', label: 'Tamaño original' },
 ];
+
+const vectorModes = [
+  { value: 'logo', label: 'Logotipo o icono', hint: 'Pocos colores, bordes limpios' },
+  { value: 'detail', label: 'Ilustración con más detalle', hint: 'Más colores, archivo más pesado' },
+  { value: 'bw', label: 'Blanco y negro', hint: 'Dibujos, firmas y siluetas' },
+];
+
 ---
 
 <div
@@ -54,6 +66,7 @@ const levels = [
   data-image-tool
   data-mode={mode}
   data-target={target ?? ''}
+  data-sources={sourceIds.join(',')}
 >
   {formats && formats.length > 0 && (
     <div class="bg-card border border-line rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -69,6 +82,47 @@ const levels = [
             type="button"
             aria-pressed="false"
           >{FORMATS[id].label}</button>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {svgSize && (
+    <div class="bg-card border border-line rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-col">
+        <span class="text-label-lg text-ink">Ancho de la imagen</span>
+        <span class="text-label-sm text-muted">El SVG no tiene tamaño fijo: elige a cuántos píxeles de ancho quieres el resultado.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Ancho de la imagen">
+        {svgWidths.map((w) => (
+          <button
+            class="svg-chip px-4 py-1.5 rounded-full text-label-lg border transition-all duration-150 bg-card text-muted border-line hover:border-[#727785]"
+            data-svg-width={w.value}
+            type="button"
+            aria-pressed="false"
+          >{w.label}</button>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {vectorize && (
+    <div class="bg-card border border-line rounded-xl px-5 py-4 flex flex-col gap-3">
+      <div class="flex flex-col">
+        <span class="text-label-lg text-ink">¿Qué tipo de imagen es?</span>
+        <span class="text-label-sm text-muted">Elegir bien el tipo es lo que más mejora el resultado.</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-label="Tipo de imagen">
+        {vectorModes.map((m) => (
+          <button
+            class="vector-chip text-left px-4 py-2.5 rounded-xl border transition-all duration-150 bg-card border-line hover:border-[#727785]"
+            data-vector-mode={m.value}
+            type="button"
+            aria-pressed="false"
+          >
+            <span class="block text-label-lg text-ink">{m.label}</span>
+            <span class="block text-label-sm text-muted">{m.hint}</span>
+          </button>
         ))}
       </div>
     </div>
@@ -101,27 +155,10 @@ const levels = [
 
   {showQuality && (
     <div class="bg-card border border-line rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-6">
-      {showLevels ? (
-        <div class="flex flex-col gap-2.5">
-          <span class="text-label-lg text-ink">Nivel de compresión</span>
-          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Nivel de compresión">
-            {levels.map((level) => (
-              <button
-                class="level-chip px-4 py-1.5 rounded-full text-[12px] leading-[16px] font-medium border transition-colors duration-150 border-[#c2c6d6] bg-[#ffffff] text-[#424754] hover:border-[#0058be] hover:text-[#0058be]"
-                data-level
-                data-quality={level.quality}
-                type="button"
-                aria-pressed="false"
-              >{level.label}</button>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div class="flex items-center gap-2">
-          <Sliders class="w-5 h-5 text-brand" />
-          <span class="text-label-lg text-ink">Calidad de salida</span>
-        </div>
-      )}
+      <div class="flex items-center gap-2">
+        <Sliders class="w-5 h-5 text-brand" />
+        <span class="text-label-lg text-ink">Calidad de salida</span>
+      </div>
 
       <div class="flex flex-col gap-2 min-w-[220px] md:w-64">
         <div class="flex items-center justify-between">

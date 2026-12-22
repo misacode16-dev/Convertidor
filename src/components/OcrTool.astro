@@ -1,0 +1,77 @@
+---
+import { CloudUpload, ScanText } from '@lucide/astro';
+import { MAX_FILES, MAX_FILE_BYTES } from '../lib/limits';
+import { OCR_LANGUAGES } from '../lib/ocr';
+
+const maxMb = MAX_FILE_BYTES / 1024 / 1024;
+const chip =
+  'px-4 py-1.5 rounded-full text-label-lg border transition-colors duration-150 border-line bg-card text-muted hover:border-[#727785] aria-pressed:border-[#0058be] aria-pressed:bg-[#eff4ff] aria-pressed:text-[#0058be] aria-pressed:font-semibold';
+---
+
+<div class="space-y-4" data-ocr-tool>
+  <div class="bg-card border border-line rounded-xl p-5 space-y-4">
+    <div>
+      <span class="block text-label-lg text-ink mb-1.5">Idioma del texto</span>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Idioma del texto">
+        {OCR_LANGUAGES.map((l) => (
+          <button class={chip} data-lang={l.id} type="button" aria-pressed={l.id === 'spa' ? 'true' : 'false'}>{l.label}</button>
+        ))}
+      </div>
+      <p class="text-label-sm text-muted mt-1.5">Elegir el idioma correcto es lo que más mejora el resultado: acentos, «ñ» y palabras.</p>
+    </div>
+    <label class="flex items-start gap-2.5 cursor-pointer">
+      <input class="mt-1 w-4 h-4 accent-[#0058be]" type="checkbox" data-enhance />
+      <span>
+        <span class="block text-label-lg text-ink">Mejorar el contraste</span>
+        <span class="block text-label-sm text-muted">Úsalo si la foto está oscura, desvaída o con poca luz. Con capturas de pantalla no hace falta.</span>
+      </span>
+    </label>
+  </div>
+
+  <div
+    class="relative rounded-xl border-2 border-dashed border-line bg-[#f8f9ff]/50 hover:bg-subtle hover:border-[#0058be]/60 transition-all duration-200 px-6 py-12 sm:py-16 flex flex-col items-center justify-center gap-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0058be]"
+    data-dropzone
+    role="button"
+    tabindex="0"
+    aria-label="Seleccionar imágenes con texto"
+  >
+    <input class="hidden" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/bmp,.jpg,.jpeg,.png,.webp,.avif,.gif,.bmp" data-file-input />
+    <div class="w-14 h-14 rounded-2xl bg-subtle text-brand flex items-center justify-center">
+      <CloudUpload class="w-8 h-8" />
+    </div>
+    <div class="space-y-1.5 text-center max-w-lg">
+      <p class="text-headline-sm text-ink">Arrastra y suelta tus imágenes aquí</p>
+      <p class="text-body-md text-muted">Hasta {MAX_FILES} imágenes de {maxMb} MB · JPG, PNG, WebP, AVIF, GIF o BMP · Se leen en tu dispositivo, no se suben a ningún servidor</p>
+    </div>
+    <button
+      class="mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-strong text-on-brand-strong text-label-lg hover:bg-brand transition-all duration-150"
+      data-pick
+      type="button"
+    >
+      <ScanText class="w-5 h-5" />
+      <span>Seleccionar imágenes</span>
+    </button>
+    <p class="text-label-sm text-muted text-center max-w-md">La primera vez se descarga el motor de lectura (unos 6 MB, o 9 MB con los dos idiomas) desde esta misma web. Después queda guardado en tu navegador.</p>
+  </div>
+
+  <p class="hidden items-start gap-2 rounded-xl bg-danger-soft text-danger px-4 py-3 text-body-md" data-alert role="alert"></p>
+
+  <div class="hidden space-y-4 scroll-mt-24" data-results>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-headline-sm text-ink" data-results-title>Resultados</h2>
+      <div class="flex flex-wrap gap-2">
+        <button class="hidden px-3.5 py-1.5 rounded-lg bg-brand text-white text-label-md hover:bg-brand-strong transition-colors" data-reread type="button">Leer de nuevo con estos ajustes</button>
+        <button class="hidden px-3.5 py-1.5 rounded-lg border border-line text-label-md text-ink hover:border-[#0058be] hover:text-[#0058be] transition-colors" data-copy-all type="button">Copiar todo</button>
+        <button class="hidden px-3.5 py-1.5 rounded-lg border border-line text-label-md text-ink hover:border-[#0058be] hover:text-[#0058be] transition-colors" data-download-all type="button">Descargar todo (.txt)</button>
+        <button class="hidden px-3.5 py-1.5 rounded-lg border border-line text-label-md text-ink hover:border-[#ba1a1a] hover:text-[#ba1a1a] transition-colors" data-cancel type="button">Cancelar</button>
+        <button class="px-3.5 py-1.5 rounded-lg text-label-md text-muted hover:text-ink transition-colors" data-clear type="button">Limpiar</button>
+      </div>
+    </div>
+    <div class="space-y-4" data-list></div>
+  </div>
+</div>
+
+<script>
+  import { initOcrTool } from '../lib/ocr-tool';
+  initOcrTool();
+</script>

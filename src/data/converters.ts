@@ -353,7 +353,7 @@ export const converters: Converter[] = [
       },
       {
         heading: 'Cuándo quedarse en PNG',
-        text: 'Si la imagen va a salir del navegador (un cliente que la abrirá en su ordenador, un archivo para imprenta, una plataforma que no acepta WebP), quédate en PNG. Y si solo quieres que tu PNG pese menos pero sin cambiar de formato, el compresor lo recomprime sin pérdida con oxipng, sin tocar un solo píxel.',
+        text: 'Si la imagen va a salir del navegador (un cliente que la abrirá en su ordenador, un archivo para imprenta, una plataforma que no acepta WebP), quédate en PNG. Y si solo quieres que tu PNG pese menos pero sin cambiar de formato, el compresor lo reduce a una paleta de hasta 256 colores y lo reoptimiza, con un ahorro que suele superar el 60% en logotipos y capturas.',
       },
     ],
     table: [
@@ -378,7 +378,7 @@ export const converters: Converter[] = [
       },
       {
         q: '¿Y si solo quiero que mi PNG pese menos, sin cambiar de formato?',
-        a: 'Usa el compresor de imágenes: recomprime el PNG sin pérdida con oxipng, así que el archivo baja de peso sin que se modifique ni un píxel.',
+        a: 'Usa el compresor de imágenes: reduce el PNG a una paleta de hasta 256 colores y lo reoptimiza, así que el archivo baja mucho de peso sin que se note la diferencia.',
       },
       {
         q: '¿Se suben mis archivos a internet?',
@@ -469,7 +469,7 @@ export const converters: Converter[] = [
       },
       {
         heading: 'El archivo va a crecer bastante',
-        text: 'El AVIF es uno de los formatos que mejor comprimen que existen y el PNG no descarta nada, así que la diferencia de tamaño será grande, sobre todo en fotografías. En gráficos, logotipos e imágenes con pocos colores el salto es mucho menor. Si el resultado te pesa demasiado, el compresor recomprime el PNG sin pérdida y suele arañar un porcentaje notable.',
+        text: 'El AVIF es uno de los formatos que mejor comprimen que existen y el PNG no descarta nada, así que la diferencia de tamaño será grande, sobre todo en fotografías. En gráficos, logotipos e imágenes con pocos colores el salto es mucho menor. Si el resultado te pesa demasiado, el compresor reduce el PNG a una paleta de colores y suele recortar un porcentaje notable.',
       },
     ],
     table: [
@@ -503,6 +503,234 @@ export const converters: Converter[] = [
     ],
     related: ['avif-a-jpg', 'webp-a-png', 'png-a-avif'],
   },
+
+  // ---------------------------------------------------------------- SVG → PNG
+  {
+    slug: 'svg-a-png',
+    from: 'svg',
+    to: 'png',
+    priority: true,
+    title: 'Convertir SVG a PNG online gratis · Sin subir archivos',
+    h1: 'Convertir SVG a PNG',
+    description:
+      'Convierte SVG a PNG con transparencia y al tamaño que elijas, sin subir nada a ningún servidor. Hasta 10 archivos, gratis y sin límite de usos.',
+    intro:
+      'Pasa tus logotipos, iconos e ilustraciones SVG a PNG directamente en el navegador. Elige el ancho en píxeles, conserva la transparencia y descarga el resultado.',
+    body: [
+      {
+        heading: 'Por qué hay que convertir un SVG a PNG',
+        text: 'El SVG es un formato vectorial: en lugar de píxeles guarda las instrucciones para dibujar la imagen, y por eso se ve nítido a cualquier tamaño. El problema es que no todo el mundo lo acepta. Muchas redes sociales, aplicaciones de mensajería, plataformas de anuncios, editores de documentos y formularios de subida solo admiten imágenes de píxeles. El PNG es la salida más segura: lo abre cualquier programa y conserva la transparencia del original, así que un logotipo sin fondo sigue sin fondo.',
+      },
+      {
+        heading: 'Elige bien el ancho: el PNG ya no se puede ampliar',
+        text: 'Un SVG no tiene un tamaño fijo en píxeles, así que al convertirlo tienes que decidirlo tú. Esa es la decisión que más importa: un PNG de píxeles se ve borroso si luego lo amplías, justo lo que el SVG evitaba. Como guía, 512 px sirve para iconos y avatares, 1024 px para la mayoría de usos en web, 2048 px para pantallas de alta densidad y 4096 px para impresión o cuando vayas a recortar y ampliar. Si dudas, elige el mayor que necesites: siempre puedes reducirlo después, pero no al revés.',
+      },
+      {
+        heading: 'Lo que puede salir distinto del original',
+        text: 'La conversión dibuja el SVG con el motor del navegador, igual que si lo abrieras en una pestaña. Dos cosas pueden cambiar. Si el SVG usa una tipografía que no está incrustada en el archivo, el texto aparecerá con una fuente de reserva; la solución es convertir el texto a trazados en tu editor antes de exportar. Y las imágenes enlazadas desde una dirección externa no se cargan, porque el SVG se dibuja de forma aislada y sin conexiones, que además es lo que lo hace seguro de abrir.',
+      },
+    ],
+    table: [
+      { label: 'Tipo de imagen', from: 'Vectorial', to: 'De píxeles' },
+      { label: 'Escala sin perder nitidez', from: 'Sí', to: 'No' },
+      { label: 'Transparencia', from: 'Sí', to: 'Sí' },
+      { label: 'Compatibilidad', from: 'Navegadores y programas de diseño', to: 'Prácticamente todo' },
+      { label: 'Mejor para', from: 'Logotipos, iconos, ilustraciones', to: 'Redes, correo, documentos' },
+    ],
+    faq: [
+      {
+        q: '¿El PNG conserva la transparencia del SVG?',
+        a: 'Sí. Las zonas del SVG sin color de fondo salen transparentes en el PNG, así que un logotipo sin fondo se puede poner sobre cualquier color o fotografía.',
+      },
+      {
+        q: '¿Qué ancho debo elegir?',
+        a: 'Depende del uso: 512 px para iconos, 1024 px para web, 2048 px para pantallas de alta densidad y 4096 px para imprimir. La altura se calcula sola respetando la proporción del SVG.',
+      },
+      {
+        q: '¿Por qué el texto de mi SVG sale con otra letra?',
+        a: 'Porque el SVG pedía una fuente que no está dentro del archivo y tu navegador usó otra. En tu editor (Inkscape, Illustrator, Figma) convierte el texto a trazados o incrusta la fuente, y vuelve a convertir.',
+      },
+      {
+        q: '¿Se sube mi SVG a algún servidor?',
+        a: 'No. El archivo se dibuja y se convierte en tu navegador, así que no sale de tu dispositivo. Puedes convertir hasta 10 archivos a la vez y descargarlos juntos en un .zip.',
+      },
+    ],
+    related: ['svg-a-jpg', 'png-a-svg', 'png-a-webp'],
+  },
+
+  // ---------------------------------------------------------------- SVG → JPG
+  {
+    slug: 'svg-a-jpg',
+    from: 'svg',
+    to: 'jpg',
+    priority: true,
+    title: 'Convertir SVG a JPG online gratis · Sin subir archivos',
+    h1: 'Convertir SVG a JPG',
+    description:
+      'Convierte SVG a JPG con el tamaño y la calidad que elijas, sin subir nada. Hasta 10 archivos, gratis y sin límite de usos.',
+    intro:
+      'Pasa tus SVG a JPG en el navegador. La transparencia se rellena de blanco, porque el JPG no la admite, y tú eliges el ancho y la calidad.',
+    body: [
+      {
+        heading: 'Cuándo conviene JPG y cuándo PNG',
+        text: 'Si lo que quieres es un archivo ligero para compartir, el JPG ocupa bastante menos que el PNG, sobre todo con ilustraciones que tienen degradados, sombras o muchos colores. A cambio, el JPG comprime con pérdida y no admite transparencia. Para un logotipo que vaya sobre fondos de colores te conviene más el PNG; para una ilustración o un banner que ya lleva su propio fondo, el JPG es una buena opción.',
+      },
+      {
+        heading: 'Qué pasa con la transparencia',
+        text: 'Un SVG suele tener zonas transparentes, y el JPG no sabe guardarlas. Para que no salgan en negro, la herramienta rellena la transparencia con fondo blanco antes de convertir. Si tu diseño es blanco o muy claro, comprueba el resultado, porque sobre un fondo blanco puede perderse. En ese caso, usa PNG o añade antes un fondo de color en tu editor.',
+      },
+      {
+        heading: 'Tamaño y calidad: dos ajustes distintos',
+        text: 'El ancho decide cuántos píxeles tiene la imagen; la calidad decide cuánta información descarta el JPG al guardar. Un 80 % de calidad es el equilibrio habitual: el archivo baja mucho de peso sin que se noten defectos. Sube a 90 % si la imagen tiene texto o líneas finas, que son lo primero que se ensucia al comprimir.',
+      },
+    ],
+    table: [
+      { label: 'Tipo de imagen', from: 'Vectorial', to: 'De píxeles' },
+      { label: 'Transparencia', from: 'Sí', to: 'No (fondo blanco)' },
+      { label: 'Compresión', from: 'Sin pérdida', to: 'Con pérdida' },
+      { label: 'Escala sin perder nitidez', from: 'Sí', to: 'No' },
+      { label: 'Mejor para', from: 'Logotipos e iconos', to: 'Ilustraciones y banners' },
+    ],
+    faq: [
+      {
+        q: '¿Por qué mi JPG tiene fondo blanco?',
+        a: 'Porque el JPG no admite transparencia. La herramienta rellena de blanco las zonas transparentes del SVG para que no aparezcan en negro. Si necesitas conservar la transparencia, convierte a PNG.',
+      },
+      {
+        q: '¿Se pierde calidad al pasar de SVG a JPG?',
+        a: 'Sí, de dos maneras: el SVG pasa a píxeles, así que ya no escala, y el JPG añade una pequeña pérdida de compresión. Con ancho suficiente y calidad del 80 % al 90 %, la diferencia es difícil de notar.',
+      },
+      {
+        q: '¿Qué ancho elijo para la web?',
+        a: 'Con 1024 px basta para la mayoría de usos. Si la imagen se va a ver a pantalla completa o en pantallas de alta densidad, usa 2048 px.',
+      },
+      {
+        q: '¿Mis archivos se suben a un servidor?',
+        a: 'No. La conversión ocurre en tu navegador y los archivos no salen de tu dispositivo. No hay registro ni límite de usos.',
+      },
+    ],
+    related: ['svg-a-png', 'png-a-svg', 'png-a-jpg'],
+  },
+
+  // ---------------------------------------------------------------- PNG → SVG
+  {
+    slug: 'png-a-svg',
+    from: 'png',
+    to: 'svg',
+    priority: true,
+    title: 'Convertir PNG a SVG online gratis · Vectorizar sin subir archivos',
+    h1: 'Convertir PNG a SVG',
+    description:
+      'Vectoriza tus PNG a SVG en el navegador, sin subir archivos. Ideal para logotipos e iconos. Hasta 10 imágenes, gratis y sin límite de usos.',
+    intro:
+      'Convierte un PNG en un SVG vectorial que se puede ampliar sin perder nitidez. Elige el tipo de imagen y descarga el resultado, sin subir nada.',
+    body: [
+      {
+        heading: 'Qué hace realmente esta conversión',
+        text: 'Pasar de PNG a SVG no es un cambio de formato como los demás. Un PNG es una cuadrícula de píxeles y un SVG es una lista de formas, así que la herramienta tiene que detectar los contornos de la imagen y dibujarlos como curvas de color. A eso se le llama vectorizar. El resultado es una imagen que se ve igual de nítida al ampliarla, y cuyo código se puede abrir y retocar en Inkscape, Illustrator o Figma.',
+      },
+      {
+        heading: 'Funciona muy bien con logotipos e iconos, mal con fotografías',
+        text: 'La vectorización brilla con imágenes de pocos colores planos y bordes definidos: logotipos, iconos, sellos, firmas, siluetas y dibujos de línea. Con una fotografía no hay formas que detectar, y lo que sale es una versión posterizada, hecha a manchas de color y con un archivo mucho más pesado. Si tu imagen es una foto, el SVG no es el formato adecuado. Elige en la herramienta el tipo que mejor se parezca a la tuya: «Logotipo o icono», «Ilustración con más detalle» o «Blanco y negro».',
+      },
+      {
+        heading: 'Lo que debes revisar en el resultado',
+        text: 'Una vectorización automática siempre simplifica: los colores se reducen a un número limitado, las motas de unos pocos píxeles desaparecen y las curvas se suavizan. Si tu PNG tiene un fondo de color, ese fondo se convertirá en una forma más del SVG, que puedes borrar en un editor. Y no esperes capas ordenadas ni nombres de objeto: es un trazado automático, pensado como punto de partida que se retoca, no como sustituto del archivo original del diseñador.',
+      },
+    ],
+    table: [
+      { label: 'Tipo de imagen', from: 'De píxeles', to: 'Vectorial' },
+      { label: 'Escala sin perder nitidez', from: 'No', to: 'Sí' },
+      { label: 'Editable por formas y colores', from: 'No', to: 'Sí' },
+      { label: 'Fotografías', from: 'Ideal', to: 'No recomendado' },
+      { label: 'Mejor para', from: 'Fotos y capturas', to: 'Logotipos e iconos' },
+    ],
+    faq: [
+      {
+        q: '¿Qué tipo de imágenes se pueden convertir bien a SVG?',
+        a: 'Las de pocos colores y bordes definidos: logotipos, iconos, firmas, sellos y dibujos. Las fotografías y las imágenes con degradados complejos salen posterizadas y con un peso mucho mayor.',
+      },
+      {
+        q: '¿El SVG resultante se ve igual que el PNG?',
+        a: 'Se parece mucho en logotipos e iconos, pero no es idéntico: la vectorización reduce los colores y suaviza las curvas. Si ves diferencias, prueba otro tipo de imagen en la herramienta, como «Ilustración con más detalle», que usa más colores.',
+      },
+      {
+        q: '¿Por qué mi SVG tiene un cuadrado de fondo?',
+        a: 'En los modos «Logotipo o icono» e «Ilustración con más detalle», un fondo de color se traza como una forma más. Puedes borrarlo en Inkscape, Illustrator o Figma, o usar «Blanco y negro», que descarta el fondo. Si el PNG ya tenía el fondo transparente, el SVG también lo tendrá.',
+      },
+      {
+        q: '¿Puedo vectorizar mi firma y que quede con fondo transparente?',
+        a: 'Sí. Con la opción «Blanco y negro» la herramienta separa la tinta del papel, aunque la firma esté fotografiada con sombras o el papel sea gris, y entrega solo el trazo en negro sobre fondo transparente. Así puedes ponerla encima de un documento, una web o un PDF sin recuadro blanco. Funciona mejor con una foto nítida y bien iluminada.',
+      },
+      {
+        q: '¿Se sube mi imagen a algún servidor?',
+        a: 'No. La vectorización se hace en tu navegador, así que tu imagen no sale de tu dispositivo. Puedes vectorizar hasta 10 archivos a la vez, de hasta 50 MB cada uno.',
+      },
+      {
+        q: '¿Puedo ampliar el SVG sin que se vea borroso?',
+        a: 'Sí, esa es la gran ventaja: al estar hecho de curvas, se puede ampliar a cualquier tamaño sin perder nitidez. Eso sí, solo se verá tan bien como el trazado automático haya conseguido copiar el original.',
+      },
+    ],
+    related: ['jpg-a-svg', 'svg-a-png', 'png-a-webp'],
+  },
+
+  // ---------------------------------------------------------------- JPG → SVG
+  {
+    slug: 'jpg-a-svg',
+    from: 'jpg',
+    to: 'svg',
+    priority: true,
+    title: 'Convertir JPG a SVG online gratis · Vectorizar sin subir archivos',
+    h1: 'Convertir JPG a SVG',
+    description:
+      'Vectoriza tus JPG a SVG en el navegador, sin subir archivos. Mejor con logotipos y dibujos. Hasta 10 imágenes, gratis y sin límite de usos.',
+    intro:
+      'Convierte un JPG en un SVG vectorial en tu navegador. Funciona mejor con logotipos, dibujos y escaneos de pocos colores.',
+    body: [
+      {
+        heading: 'Vectorizar un JPG: qué esperar',
+        text: 'Convertir un JPG a SVG consiste en detectar los contornos de la imagen y redibujarlos como curvas de color, algo que se llama vectorizar. Con un logotipo, una firma o un dibujo sobre fondo liso el resultado puede ser muy bueno, y se puede ampliar a cualquier tamaño sin perder nitidez. Con una fotografía, en cambio, el resultado es una versión posterizada y mucho más pesada, y casi nunca compensa.',
+      },
+      {
+        heading: 'El JPG añade un problema que el PNG no tiene',
+        text: 'El JPG comprime con pérdida y deja un ligero ruido alrededor de los bordes, aunque no se vea a simple vista. Al vectorizar, ese ruido puede aparecer como pequeñas manchas de color o contornos algo temblorosos. Si tienes el logotipo original en PNG, úsalo mejor que el JPG. Si solo tienes el JPG, la opción «Blanco y negro» o «Logotipo o icono» suele limpiar bien ese ruido, porque agrupa los colores parecidos en uno.',
+      },
+      {
+        heading: 'Cuándo tiene sentido hacerlo',
+        text: 'Es útil para recuperar un logotipo del que solo tienes una imagen, para preparar un diseño que se va a cortar o grabar, o para tener una versión que se amplíe a un cartel sin ver los píxeles. No lo es para reducir el peso de una foto ni para «mejorar su calidad»: el SVG no puede añadir detalle que el JPG no tenía.',
+      },
+    ],
+    table: [
+      { label: 'Tipo de imagen', from: 'De píxeles', to: 'Vectorial' },
+      { label: 'Compresión', from: 'Con pérdida', to: 'Sin pérdida (curvas)' },
+      { label: 'Escala sin perder nitidez', from: 'No', to: 'Sí' },
+      { label: 'Fotografías', from: 'Ideal', to: 'No recomendado' },
+      { label: 'Mejor para', from: 'Fotos', to: 'Logotipos y dibujos' },
+    ],
+    faq: [
+      {
+        q: '¿Mejora la calidad al pasar de JPG a SVG?',
+        a: 'No añade detalle que el JPG no tenga. Lo que consigues es que el resultado se pueda ampliar sin verse en píxeles, siempre que sea un dibujo, un logotipo o una imagen de pocos colores.',
+      },
+      {
+        q: '¿Qué opción elijo para un logotipo?',
+        a: 'Empieza por «Logotipo o icono». Si el logotipo es de un solo color sobre fondo liso, prueba «Blanco y negro», que suele dar un trazado más limpio.',
+      },
+      {
+        q: '¿Por qué sale un fondo blanco en el SVG?',
+        a: 'El JPG no admite transparencia, así que el fondo forma parte de la imagen y, en los modos «Logotipo o icono» e «Ilustración con más detalle», se vectoriza como una forma más. Si eliges «Blanco y negro», el fondo claro se descarta y el SVG queda con fondo transparente.',
+      },
+      {
+        q: '¿Puedo vectorizar una firma de una foto o un escaneo?',
+        a: 'Sí. Elige «Blanco y negro»: la herramienta compensa el tono del papel y las sombras, separa la tinta y devuelve solo el trazo en negro con fondo transparente, listo para ponerlo sobre cualquier documento. Funciona mejor con una foto nítida y con buena luz.',
+      },
+      {
+        q: '¿Se sube mi imagen a un servidor?',
+        a: 'No. Todo ocurre en tu navegador y la imagen no sale de tu dispositivo. Puedes convertir hasta 10 archivos de 50 MB cada uno.',
+      },
+    ],
+    related: ['png-a-svg', 'svg-a-jpg', 'jpg-a-png'],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -529,6 +757,8 @@ const secondary: { from: FormatId; to: FormatId; note?: string }[] = [
   { from: 'tiff', to: 'jpg' },
   { from: 'tiff', to: 'png' },
   { from: 'tiff', to: 'webp' },
+  { from: 'svg', to: 'webp' },
+  { from: 'svg', to: 'ico', note: 'Varios tamaños en un mismo archivo' },
 ];
 
 const LABELS: Record<FormatId, string> = {
@@ -539,6 +769,8 @@ const LABELS: Record<FormatId, string> = {
   gif: 'GIF',
   bmp: 'BMP',
   tiff: 'TIFF',
+  svg: 'SVG',
+  ico: 'ICO',
 };
 
 for (const { from, to, note } of secondary) {

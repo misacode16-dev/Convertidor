@@ -2,6 +2,7 @@
  * Cliente del worker de conversión para el hilo principal.
  * Mantiene un único worker y reparte las respuestas por id de petición.
  */
+import type { VectorMode } from './encode';
 import type { FormatId } from './formats';
 import { ERRORS } from './limits';
 import type { ConvertRequest, ConvertResponse } from './worker';
@@ -61,9 +62,10 @@ export function convertFile(
   target: FormatId,
   quality?: number,
   optimise?: boolean,
+  vectorMode?: VectorMode,
 ): Promise<ConvertResult> {
   const id = `job-${++counter}`;
-  const request: ConvertRequest = { id, file, source, target, quality, optimise };
+  const request: ConvertRequest = { id, file, source, target, quality, optimise, vectorMode };
 
   return new Promise<ConvertResult>((resolve, reject) => {
     pending.set(id, { resolve, reject });

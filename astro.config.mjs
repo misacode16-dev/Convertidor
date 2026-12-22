@@ -26,7 +26,7 @@ export default defineConfig({
     // Los paquetes de jSquash traen WebAssembly: si esbuild los pre-empaqueta,
     // rompe la resolución del .wasm.
     optimizeDeps: {
-      exclude: ['@jsquash/avif', '@jsquash/oxipng'],
+      exclude: ['@jsquash/avif', '@jsquash/oxipng', '@jsquash/jpeg', '@jsquash/webp'],
     },
   },
 });

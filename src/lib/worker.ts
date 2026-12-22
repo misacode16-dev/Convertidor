@@ -3,7 +3,7 @@
  * bloquea el hilo principal varios segundos, así que todo ocurre aquí.
  */
 import { decodeToImageData } from './decode';
-import { encode } from './encode';
+import { encode, type VectorMode } from './encode';
 import type { FormatId } from './formats';
 import { ERRORS } from './limits';
 
@@ -15,6 +15,8 @@ export interface ConvertRequest {
   quality?: number;
   /** Modo compresión: recomprime el PNG sin pérdida con oxipng. */
   optimise?: boolean;
+  /** Tipo de imagen al vectorizar a SVG. */
+  vectorMode?: VectorMode;
 }
 
 export type ConvertResponse =
@@ -31,11 +33,11 @@ export type ConvertResponse =
   | { id: string; ok: false; error: string };
 
 self.addEventListener('message', async (event: MessageEvent<ConvertRequest>) => {
-  const { id, file, source, target, quality, optimise } = event.data;
+  const { id, file, source, target, quality, optimise, vectorMode } = event.data;
 
   try {
     const image = await decodeToImageData(file, source);
-    const encoded = await encode(image, target, { quality, optimise });
+    const encoded = await encode(image, target, { quality, optimise, vectorMode });
 
     // Comprimir no debe engordar el archivo. Si con esta calidad el resultado
     // sale más grande que el original (pasa al subir mucho la calidad sobre un

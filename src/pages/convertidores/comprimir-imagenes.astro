@@ -24,9 +24,9 @@ const steps = [
   },
   {
     number: 2,
-    title: 'Elige el nivel',
+    title: 'Se comprime solo',
     description:
-      'Empieza por «Equilibrada». Si necesitas más ahorro, baja el deslizador y comprueba el resultado.',
+      'No hay nada que ajustar: cada formato usa el punto que más peso quita sin que se note la diferencia.',
   },
   {
     number: 3,
@@ -39,19 +39,19 @@ const steps = [
 const faq = [
   {
     q: '¿Cuánto peso puedo ahorrar?',
-    a: 'En fotografías JPG con el nivel equilibrado es habitual reducir entre un 60% y un 80% sin que la diferencia se aprecie a simple vista. En PNG el ahorro es menor y mucho más variable, porque la compresión se hace sin pérdida: en gráficos, logotipos y capturas con colores planos puede superar el 50%, mientras que en fotografías con mucho ruido apenas baja un 1% o un 2%. La herramienta te muestra el porcentaje real de cada archivo, no una estimación.',
+    a: 'Depende de la imagen, pero lo habitual es entre un 40% y un 80%. Los PNG de logotipos, capturas e ilustraciones suelen bajar un 60-85%; las fotografías JPG y WebP entre un 30% y un 60%, según lo comprimidas que vinieran. La herramienta te muestra el porcentaje real de cada archivo, no una estimación.',
   },
   {
     q: '¿Se pierde calidad al comprimir?',
-    a: 'Depende del formato. En JPG, WebP y AVIF sí, porque se recomprime con pérdida: el deslizador controla cuánta. En PNG no se pierde nada, porque se usa oxipng, que reorganiza los datos del archivo sin modificar ni un píxel.',
+    a: 'Se pierde información que el ojo no distingue. En JPG, WebP y AVIF se recomprime con calidad ajustada (JPG y WebP al 75%, AVIF al 50%). En PNG se reduce la imagen a una paleta de hasta 256 colores con tramado, que es lo que hacen los compresores de PNG más conocidos: a tamaño normal no se aprecia diferencia, aunque con zoom extremo se pueden notar pequeños cambios en degradados muy suaves. Si necesitas el archivo exacto, no lo comprimas.',
   },
   {
-    q: '¿Qué nivel de compresión debo elegir?',
-    a: 'El nivel equilibrado (80%) es el punto donde la pérdida deja de notarse en la mayoría de fotografías. Usa «Ligera» (90%) si la imagen va a imprimirse o contiene texto, y «Máxima» (65%) solo cuando el peso sea el problema principal y la imagen vaya a verse en pantalla pequeña.',
+    q: '¿Puedo elegir el nivel de compresión?',
+    a: 'No hace falta: el ajuste está elegido para que el ahorro sea grande sin que se vea la diferencia, así que no tienes que probar valores. Si la imagen ya estaba bien comprimida y no se puede reducir más, la herramienta te devuelve el original en lugar de uno más grande.',
   },
   {
-    q: '¿Por qué mi PNG apenas ha bajado de peso?',
-    a: 'Porque el PNG se comprime sin pérdida y hay un límite físico a lo que se puede apretar sin tocar los píxeles. Si el archivo ya estaba optimizado, la herramienta lo detecta y te devuelve el original en lugar de uno más grande. Para reducir mucho un PNG, lo eficaz es convertirlo a WebP, que conserva la transparencia.',
+    q: '¿Por qué mi imagen ha bajado poco de peso?',
+    a: 'Porque ya venía muy optimizada, o porque tiene mucho ruido y detalle fino, que es lo más difícil de comprimir. Si es un PNG con transparencia y sigue pesando mucho, convertirlo a WebP suele reducirlo todavía más.',
   },
   {
     q: '¿Mis imágenes se suben a algún servidor?',
@@ -123,8 +123,7 @@ const structuredData = [
     <ImageTool
       mode="compress"
       sources={['jpg', 'png', 'webp', 'avif']}
-      showQuality={true}
-      showLevels={true}
+      showQuality={false}
       title="Arrastra y suelta tus imágenes aquí"
       buttonLabel="Subir imágenes"
     />
@@ -144,23 +143,11 @@ const structuredData = [
       <article class="space-y-2">
         <h2 class="text-headline-sm text-ink">Cada formato se comprime de una forma distinta</h2>
         <p class="text-body-md text-muted">
-          No todas las imágenes se aprietan igual, y conviene saberlo para no esperar resultados que no van a llegar.
-          En JPG, WebP y AVIF la compresión es con pérdida: el deslizador decide cuánta información se descarta, y por eso
-          el ahorro puede ser enorme. En PNG no hay ajuste de calidad posible, así que aquí se recomprime con oxipng,
-          que reorganiza los datos internos del archivo sin tocar un solo píxel. Cuánto baje depende por completo
-          de la imagen: en gráficos y capturas con colores planos el recorte puede ser grande, y en fotografías con
-          mucho detalle casi inapreciable. Lo que no cambia nunca es el resultado: la imagen sale idéntica a la original.
-        </p>
-      </article>
-
-      <article class="space-y-2">
-        <h2 class="text-headline-sm text-ink">Qué nivel elegir según para qué sea la imagen</h2>
-        <p class="text-body-md text-muted">
-          Para una web, el nivel equilibrado al 80% es el estándar: nadie nota la diferencia y el ahorro es sustancial.
-          Para imprimir o para imágenes con texto, sube a «Ligera» (90%), porque la compresión con pérdida ensucia los
-          bordes nítidos antes que cualquier otra cosa. Reserva «Máxima» (65%) para cuando el peso sea el verdadero
-          problema y la imagen vaya a verse pequeña: a partir de ahí empiezan a aparecer bloques visibles en cielos,
-          degradados y zonas de color uniforme.
+          No todas las imágenes se aprietan igual. En JPG se usa el codificador mozjpeg, que a igual aspecto pesa bastante
+          menos que el del navegador. En WebP y AVIF se ajusta la calidad al punto en que deja de notarse la diferencia.
+          En PNG se reduce la imagen a una paleta de hasta 256 colores y después se reorganizan los datos con oxipng: en
+          logotipos, capturas e ilustraciones el recorte es enorme. Cuánto baje depende de la imagen, y los
+          degradados con mucho ruido son lo más difícil de apretar.
         </p>
       </article>
 

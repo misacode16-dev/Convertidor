@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import OcrTool from '../components/OcrTool.astro';
+import StepCard from '../components/StepCard.astro';
+import Faq from '../components/Faq.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { MAX_FILES, MAX_FILE_BYTES } from '../lib/limits';
+import { SITE_NAME, absoluteUrl } from '../config/site';
+import { ShieldCheck } from '@lucide/astro';
+
+const url = absoluteUrl('/imagen-a-texto');
+const maxMb = MAX_FILE_BYTES / 1024 / 1024;
+
+const title = 'Imagen a texto (OCR) online gratis · Extrae texto sin subir archivos';
+const description = `Extrae el texto de fotos y capturas con OCR en español e inglés. Se procesa en tu navegador, sin subir la imagen. Hasta ${MAX_FILES} imágenes, gratis y sin límite de usos.`;
+
+const steps = [
+  { number: 1, title: 'Elige el idioma', description: 'Español, inglés o ambos. Es el ajuste que más mejora la lectura de acentos, «ñ» y palabras.' },
+  { number: 2, title: 'Sube tus imágenes', description: `Hasta ${MAX_FILES} fotos o capturas de ${maxMb} MB. La primera vez se descarga el motor de lectura desde esta web.` },
+  { number: 3, title: 'Copia o descarga el texto', description: 'Corrige lo que haga falta en el propio cuadro, cópialo o descárgalo en un archivo .txt.' },
+];
+
+const faq = [
+  {
+    q: '¿Se sube mi imagen a algún servidor?',
+    a: 'No. El reconocimiento se hace dentro de tu navegador. Lo único que se descarga es el motor de lectura y el idioma, desde esta misma web, y quedan guardados en tu navegador; tu imagen nunca sale de tu dispositivo. Puedes comprobarlo en la pestaña de red de las herramientas del navegador. Es la diferencia principal con la mayoría de herramientas de OCR online, que envían la imagen a sus servidores.',
+  },
+  {
+    q: '¿Por qué tarda más la primera vez?',
+    a: 'Porque el navegador tiene que descargar el motor de lectura y los datos del idioma, unos 6 MB en total (unos 9 MB si eliges español e inglés a la vez). Solo ocurre una vez: después quedan guardados y las siguientes lecturas empiezan al instante. Verás una barra de progreso con lo que se está descargando.',
+  },
+  {
+    q: '¿Qué tan preciso es?',
+    a: 'Con texto impreso, nítido y recto (documentos, capturas de pantalla, carteles, libros, facturas) el resultado suele ser muy bueno. Baja con fotos torcidas, oscuras o borrosas, con tipografías muy decorativas o con texto sobre fondos con dibujos. Revisa siempre el resultado antes de usarlo: la herramienta indica una confianza orientativa y puedes corregir el texto en el propio cuadro.',
+  },
+  {
+    q: '¿Lee la letra escrita a mano?',
+    a: 'No bien. El motor está pensado para texto impreso o de ordenador, y con letra manuscrita los resultados son poco fiables, sobre todo si no es muy clara y separada. Es una limitación de la tecnología que usan casi todas las herramientas gratuitas de OCR, no algo que se arregle con un ajuste.',
+  },
+  {
+    q: '¿Cómo consigo un mejor resultado?',
+    a: 'Elige el idioma correcto; haz la foto de frente y bien iluminada, sin sombras ni reflejos; recorta la imagen para que solo salga el texto; usa una resolución suficiente (el texto debería verse con claridad al ampliar); y si la foto está oscura o desvaída, marca «Mejorar el contraste».',
+  },
+  {
+    q: '¿Respeta las tablas y las columnas?',
+    a: 'Lee todo el texto, pero no reconstruye tablas ni columnas: el resultado es texto corrido, por lo que en documentos con varias columnas el orden puede mezclarse. Para eso conviene recortar cada columna por separado.',
+  },
+  {
+    q: '¿Qué idiomas admite?',
+    a: 'Español, inglés y los dos a la vez, que es lo adecuado para documentos con palabras en ambos idiomas. Elegir uno solo es más rápido y más preciso cuando todo el texto está en ese idioma.',
+  },
+  {
+    q: '¿Qué formatos de imagen puedo usar? ¿Y PDF?',
+    a: 'JPG, PNG, WebP, AVIF, GIF y BMP. Esta herramienta lee imágenes: si tienes el texto en un PDF, haz una captura de la página y súbela como imagen.',
+  },
+  {
+    q: '¿Hay límite de usos?',
+    a: `No. Puedes extraer texto de todas las imágenes que quieras, hasta ${MAX_FILES} cada vez y de hasta ${maxMb} MB cada una. No hay registro ni marca de agua.`,
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Imagen a texto (OCR)',
+    url,
+    description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Imagen a texto (OCR)', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+  },
+];
+---
+
+<Layout title={`${title} · ${SITE_NAME}`} description={description} url={url} structuredData={structuredData}>
+  <main class="flex-1 w-full max-w-[960px] mx-auto px-4 sm:px-6 pt-[calc(72px+2rem)] pb-12 space-y-12">
+
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Imagen a texto (OCR)' }]} />
+
+    <section class="text-center flex flex-col items-center gap-3 max-w-2xl mx-auto">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft text-brand text-label-md border border-line">
+        <ShieldCheck class="w-[15px] h-[15px]" />
+        Se lee en tu navegador · Sin registro · Sin límite de usos
+      </span>
+      <h1 class="text-headline-hero text-ink">Imagen a texto (OCR)</h1>
+      <p class="text-body-lg text-muted">
+        Extrae el texto de una foto, una captura o un documento escaneado. Cópialo, edítalo o descárgalo en .txt. Tu imagen no sale de tu dispositivo.
+      </p>
+    </section>
+
+    <OcrTool />
+
+    <AdSlot format="horizontal" slot="ocr-top" />
+
+    <section class="space-y-5">
+      <h2 class="text-headline-md text-ink text-center">Cómo pasar una imagen a texto en 3 pasos</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {steps.map((s) => <StepCard number={s.number} title={s.title} description={s.description} />)}
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <article class="space-y-2">
+        <h2 class="text-headline-sm text-ink">Qué es el OCR y para qué sirve</h2>
+        <p class="text-body-md text-muted">
+          OCR significa reconocimiento óptico de caracteres: la herramienta mira la imagen, localiza las letras y las
+          convierte en texto que puedes seleccionar, copiar y editar. Sirve para pasar a texto una captura de pantalla,
+          la foto de una página de un libro, un cartel, una factura, una diapositiva o un documento escaneado, sin
+          tener que escribirlo a mano. También es útil para buscar dentro de una imagen o para traducir el texto
+          que contiene.
+        </p>
+      </article>
+
+      <article class="space-y-2">
+        <h2 class="text-headline-sm text-ink">Privado: la imagen no se envía a ningún sitio</h2>
+        <p class="text-body-md text-muted">
+          Los documentos que se pasan por un OCR suelen ser justo los que no conviene enseñar a nadie: facturas, DNI,
+          contratos, recetas, capturas de conversaciones. Por eso aquí el reconocimiento ocurre dentro de tu navegador,
+          con un motor que se descarga una sola vez desde esta web. No hay servidor que reciba tu imagen, ni colas, ni
+          límites diarios, porque no gastamos recursos cada vez que lees una.
+        </p>
+      </article>
+
+      <article class="space-y-2">
+        <h2 class="text-headline-sm text-ink">Para qué funciona bien y para qué no</h2>
+        <p class="text-body-md text-muted">
+          El motor da muy buenos resultados con texto <strong>impreso o de pantalla</strong> y con buena resolución. Le cuestan las fotos
+          torcidas o con mucho reflejo, la letra muy pequeña o decorativa y, sobre todo, la <strong>escritura a mano</strong>,
+          que no lee con fiabilidad. Tampoco reconstruye tablas: devuelve el texto en orden de lectura. Si el resultado
+          sale con errores, prueba a recortar solo la parte con texto, a subir una imagen más grande o a marcar «Mejorar el contraste»,
+          y revisa siempre el texto antes de usarlo en algo importante.
+        </p>
+      </article>
+    </section>
+
+    <Faq items={faq} />
+
+    <AdSlot format="horizontal" slot="ocr-bottom" />
+
+  </main>
+</Layout>

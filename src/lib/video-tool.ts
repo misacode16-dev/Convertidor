@@ -95,7 +95,7 @@ function setup(root: HTMLElement): void {
     job.classList.remove('hidden');
     nameEl.textContent = file.name;
     const level: VideoLevel = moreBox.checked ? 'more' : 'auto';
-    metaEl.textContent = `${formatBytes(file.size)} · ${moreBox.checked ? 'Reducir más (hasta 720p)' : 'Automático (conserva la nitidez)'}`;
+    metaEl.textContent = `${formatBytes(file.size)} · ${moreBox.checked ? 'Reducir más (pesa menos, menos nítido)' : 'Automático (conserva la calidad)'}`;
     barWrap.classList.remove('hidden');
     bar.style.width = '0%';
     statusEl.textContent = 'Comprimiendo… 0%';
@@ -127,7 +127,7 @@ function setup(root: HTMLElement): void {
       statusEl.className = 'text-body-md text-ink';
       statusEl.textContent = res.unchanged
         ? level === 'auto'
-          ? 'Este vídeo ya está muy optimizado: comprimirlo sin perder nitidez ahorraría menos de un 10 %, así que se conserva el original. Si necesitas que pese menos, marca «Reducir más» y vuelve a probar.'
+          ? 'Este vídeo ya está muy optimizado: comprimirlo sin perder calidad ahorraría menos de un 10 %, así que se conserva el original. Si necesitas que pese menos, marca «Reducir más» y vuelve a probar.'
           : 'Este vídeo ya estaba muy optimizado: se conserva el original (el resultado pesaba más).'
         : `${formatBytes(file.size)} → ${formatBytes(res.blob.size)} · Has ahorrado ${formatBytes(saved)} (${Math.round((saved / file.size) * 100)}%) · ${res.height}p, ${Math.round(res.fps)} fps`;
       downloadBtn.classList.remove('hidden');

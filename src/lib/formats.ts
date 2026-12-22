@@ -1,6 +1,6 @@
 /** Registro de formatos: qué sabe hacer el navegador y qué necesita WASM. */
 
-export type FormatId = 'jpg' | 'png' | 'webp' | 'avif' | 'gif' | 'bmp' | 'tiff';
+export type FormatId = 'jpg' | 'png' | 'webp' | 'avif' | 'gif' | 'bmp' | 'tiff' | 'svg' | 'ico';
 
 export interface FormatInfo {
   id: FormatId;
@@ -61,7 +61,20 @@ export const FORMATS: Record<FormatId, FormatInfo> = {
     accept: '.tif,.tiff,image/tiff',
     alpha: true, lossy: false, hasQuality: false, nativeDecode: false, nativeEncode: false,
   },
+  svg: {
+    id: 'svg', label: 'SVG', name: 'SVG', ext: 'svg', mime: 'image/svg+xml',
+    accept: '.svg,image/svg+xml',
+    alpha: true, lossy: false, hasQuality: false, nativeDecode: true, nativeEncode: false,
+  },
+  ico: {
+    id: 'ico', label: 'ICO', name: 'ICO', ext: 'ico', mime: 'image/x-icon',
+    accept: '.ico,image/x-icon,image/vnd.microsoft.icon',
+    alpha: true, lossy: false, hasQuality: false, nativeDecode: true, nativeEncode: false,
+  },
 };
+
+/** Formatos de imagen «de píxeles»: los que admiten por defecto las herramientas genéricas. */
+export const RASTER_IDS: FormatId[] = ['jpg', 'png', 'webp', 'avif', 'gif', 'bmp', 'tiff'];
 
 export const FORMAT_IDS = Object.keys(FORMATS) as FormatId[];
 
@@ -74,6 +87,26 @@ export function detectFormat(file: { name: string; type: string }): FormatId | n
 
   const byMime = FORMAT_IDS.find((id) => FORMATS[id].mime === file.type);
   return byMime ?? null;
+}
+
+/**
+ * Deduce el formato por el CONTENIDO del archivo (sus primeros bytes), no por el
+ * nombre: así un PNG renombrado a «foto.gif» sigue siendo un PNG. Devuelve null
+ * si no coincide con ningún formato de imagen conocido.
+ */
+export async function sniffFormat(file: Blob): Promise<FormatId | null> {
+  const bytes = new Uint8Array(await file.slice(0, 4096).arrayBuffer());
+  const ascii = (from: number, to: number) => String.fromCharCode(...bytes.slice(from, to));
+
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'jpg';
+  if (bytes[0] === 0x89 && ascii(1, 4) === 'PNG') return 'png';
+  if (ascii(0, 4) === 'GIF8') return 'gif';
+  if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WEBP') return 'webp';
+  if (ascii(0, 2) === 'BM') return 'bmp';
+  if ((ascii(0, 2) === 'II' && bytes[2] === 0x2a && bytes[3] === 0) || (ascii(0, 2) === 'MM' && bytes[2] === 0 && bytes[3] === 0x2a)) return 'tiff';
+  if (ascii(4, 8) === 'ftyp' && /^(avif|avis)/.test(ascii(8, 12))) return 'avif';
+  if (/<svg[\s>]/i.test(new TextDecoder().decode(bytes))) return 'svg';
+  return null;
 }
 
 /** Cambia la extensión de un nombre de archivo por la del formato de destino. */

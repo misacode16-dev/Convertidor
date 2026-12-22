@@ -25,19 +25,34 @@ const to = FORMATS[converter.to];
 const url = absoluteUrl(`/convertidores/${converter.slug}`);
 const maxMb = MAX_FILE_BYTES / 1024 / 1024;
 
+const secondStep =
+  from.id === 'svg' && to.id !== 'ico'
+    ? {
+        title: 'Elige el ancho',
+        description: `El SVG no tiene tamaño fijo en píxeles: elige el ancho del ${to.label}. La altura se calcula sola.`,
+      }
+    : to.id === 'svg'
+      ? {
+          title: 'Elige el tipo de imagen',
+          description: 'Indica si es un logotipo, una ilustración con más detalle o un dibujo en blanco y negro. Es lo que más mejora el resultado.',
+        }
+      : to.hasQuality
+        ? {
+            title: 'Ajusta la calidad',
+            description: `El ${to.label} admite ajuste de calidad. El 80% es el equilibrio habitual entre peso y nitidez.`,
+          }
+        : {
+            title: 'Espera unos segundos',
+            description: `El ${to.label} no tiene ajuste de calidad: la conversión mantiene los píxeles tal cual.`,
+          };
+
 const steps = [
   {
     number: 1,
     title: `Sube tus archivos ${from.label}`,
-    description: `Arrastra hasta ${MAX_FILES} imágenes al recuadro o selecciónalas desde tu dispositivo. Cada una puede pesar hasta ${maxMb} MB.`,
+    description: `Arrastra hasta ${MAX_FILES} archivos al recuadro o selecciónalos desde tu dispositivo. Cada uno puede pesar hasta ${maxMb} MB.`,
   },
-  {
-    number: 2,
-    title: to.hasQuality ? 'Ajusta la calidad' : 'Espera unos segundos',
-    description: to.hasQuality
-      ? `El ${to.label} admite ajuste de calidad. El 80% es el equilibrio habitual entre peso y nitidez.`
-      : `El ${to.label} no tiene ajuste de calidad: la conversión mantiene los píxeles tal cual.`,
-  },
+  { number: 2, ...secondStep },
   {
     number: 3,
     title: `Descarga tu ${to.label}`,
@@ -121,6 +136,8 @@ if (converter.faq?.length) {
       target={converter.to}
       sources={[converter.from]}
       showQuality={to.hasQuality}
+      svgSize={from.id === 'svg' && to.id !== 'ico'}
+      vectorize={to.id === 'svg'}
       title={`Arrastra y suelta tus archivos ${from.label} aquí`}
       buttonLabel={`Seleccionar archivos ${from.label}`}
     />

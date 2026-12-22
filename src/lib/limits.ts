@@ -24,6 +24,9 @@ export const ERRORS = {
   decodeFailed: 'No se ha podido leer la imagen. Puede estar dañada o usar un formato poco común.',
   encodeFailed: 'No se ha podido generar el archivo de salida.',
   unsupported: 'Tu navegador no admite este formato.',
+  svgInvalid: 'El archivo SVG no es válido o está dañado.',
+  svgRender: 'No se ha podido dibujar el SVG. Puede usar elementos que el navegador no admite.',
+  traceFailed: 'No se ha podido vectorizar la imagen.',
 } as const;
 
 /** Formatea bytes en una cadena legible en español. */

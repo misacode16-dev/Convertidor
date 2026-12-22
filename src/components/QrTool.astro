@@ -1,0 +1,243 @@
+---
+import { Download, ImagePlus, QrCode, X } from '@lucide/astro';
+
+const input =
+  'w-full rounded-lg border border-line bg-card px-3.5 py-2.5 text-body-md text-ink placeholder:text-muted/70 focus:outline-2 focus:outline-offset-0 focus:outline-[#0058be] focus:border-[#0058be]';
+const label = 'block text-label-lg text-ink mb-1.5';
+const chip =
+  'px-4 py-1.5 rounded-full text-label-lg border transition-colors duration-150 border-line bg-card text-muted hover:border-[#727785] aria-pressed:border-[#0058be] aria-pressed:bg-[#eff4ff] aria-pressed:text-[#0058be] aria-pressed:font-semibold';
+
+const types = [
+  { id: 'link', label: 'Enlace' },
+  { id: 'text', label: 'Texto' },
+  { id: 'wifi', label: 'WiFi' },
+  { id: 'whatsapp', label: 'WhatsApp' },
+  { id: 'contact', label: 'Contacto' },
+  { id: 'email', label: 'Correo' },
+  { id: 'phone', label: 'Teléfono / SMS' },
+];
+
+const styles = [
+  { id: 'square', label: 'Cuadrado' },
+  { id: 'rounded', label: 'Redondeado' },
+  { id: 'dots', label: 'Puntos' },
+];
+
+const sizes = [
+  { id: '512', label: '512 px' },
+  { id: '1024', label: '1024 px' },
+  { id: '2048', label: '2048 px' },
+];
+---
+
+<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-6 items-start" data-qr-tool>
+  <div class="space-y-5 min-w-0">
+    <!-- Tipo -->
+    <div class="bg-card border border-line rounded-xl p-5 space-y-4">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Tipo de código QR">
+        {types.map((t) => (
+          <button class={chip} data-qr-type={t.id} type="button" aria-pressed={t.id === 'link' ? 'true' : 'false'}>{t.label}</button>
+        ))}
+      </div>
+
+      <div data-panel="link">
+        <label class={label} for="qr-url">Dirección web</label>
+        <input class={input} id="qr-url" data-field="url" type="text" inputmode="url" autocomplete="off" placeholder="ejemplo.com/mi-pagina" />
+        <p class="text-label-sm text-muted mt-1.5">Si no escribes «https://», lo añadimos nosotros.</p>
+      </div>
+
+      <div class="hidden" data-panel="text">
+        <label class={label} for="qr-text">Texto</label>
+        <textarea class={input} id="qr-text" data-field="text" rows="4" placeholder="Escribe aquí cualquier texto"></textarea>
+      </div>
+
+      <div class="hidden space-y-4" data-panel="wifi">
+        <div>
+          <label class={label} for="qr-ssid">Nombre de la red (SSID)</label>
+          <input class={input} id="qr-ssid" data-field="ssid" type="text" autocomplete="off" placeholder="MiWiFi" />
+        </div>
+        <div>
+          <label class={label} for="qr-security">Seguridad</label>
+          <select class={input} id="qr-security" data-field="security">
+            <option value="WPA">WPA / WPA2 / WPA3 (la más habitual)</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">Sin contraseña</option>
+          </select>
+        </div>
+        <div data-wifi-password>
+          <label class={label} for="qr-password">Contraseña</label>
+          <input class={input} id="qr-password" data-field="password" type="text" autocomplete="off" placeholder="Contraseña de la red" />
+        </div>
+        <label class="flex items-center gap-2.5 cursor-pointer">
+          <input class="w-4 h-4 accent-[#0058be]" type="checkbox" data-field="hidden" />
+          <span class="text-body-md text-ink">Es una red oculta</span>
+        </label>
+      </div>
+
+      <div class="hidden space-y-4" data-panel="whatsapp">
+        <div>
+          <label class={label} for="qr-wa-phone">Número con prefijo del país</label>
+          <input class={input} id="qr-wa-phone" data-field="waPhone" type="tel" autocomplete="off" placeholder="34600123456" />
+          <p class="text-label-sm text-muted mt-1.5">Sin «+» ni espacios. Ejemplo para España: 34600123456.</p>
+        </div>
+        <div>
+          <label class={label} for="qr-wa-msg">Mensaje inicial (opcional)</label>
+          <textarea class={input} id="qr-wa-msg" data-field="waMessage" rows="3" placeholder="Hola, quisiera más información"></textarea>
+        </div>
+      </div>
+
+      <div class="hidden space-y-4" data-panel="contact">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class={label} for="qr-first">Nombre</label>
+            <input class={input} id="qr-first" data-field="firstName" type="text" autocomplete="off" />
+          </div>
+          <div>
+            <label class={label} for="qr-last">Apellidos</label>
+            <input class={input} id="qr-last" data-field="lastName" type="text" autocomplete="off" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class={label} for="qr-phone">Teléfono</label>
+            <input class={input} id="qr-phone" data-field="phone" type="tel" autocomplete="off" placeholder="+34 600 123 456" />
+          </div>
+          <div>
+            <label class={label} for="qr-email">Correo</label>
+            <input class={input} id="qr-email" data-field="email" type="email" autocomplete="off" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class={label} for="qr-org">Empresa</label>
+            <input class={input} id="qr-org" data-field="org" type="text" autocomplete="off" />
+          </div>
+          <div>
+            <label class={label} for="qr-web">Sitio web</label>
+            <input class={input} id="qr-web" data-field="website" type="text" autocomplete="off" placeholder="ejemplo.com" />
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden space-y-4" data-panel="email">
+        <div>
+          <label class={label} for="qr-mail-to">Correo de destino</label>
+          <input class={input} id="qr-mail-to" data-field="mailTo" type="email" autocomplete="off" placeholder="nombre@ejemplo.com" />
+        </div>
+        <div>
+          <label class={label} for="qr-mail-subject">Asunto (opcional)</label>
+          <input class={input} id="qr-mail-subject" data-field="mailSubject" type="text" autocomplete="off" />
+        </div>
+        <div>
+          <label class={label} for="qr-mail-body">Mensaje (opcional)</label>
+          <textarea class={input} id="qr-mail-body" data-field="mailBody" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="hidden space-y-4" data-panel="phone">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Acción">
+          <button class={chip} data-tel-mode="tel" type="button" aria-pressed="true">Llamar</button>
+          <button class={chip} data-tel-mode="sms" type="button" aria-pressed="false">Enviar SMS</button>
+        </div>
+        <div>
+          <label class={label} for="qr-tel">Número de teléfono</label>
+          <input class={input} id="qr-tel" data-field="telNumber" type="tel" autocomplete="off" placeholder="+34 600 123 456" />
+        </div>
+        <div class="hidden" data-sms-body>
+          <label class={label} for="qr-sms">Mensaje (opcional)</label>
+          <textarea class={input} id="qr-sms" data-field="smsBody" rows="3"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personalización -->
+    <div class="bg-card border border-line rounded-xl p-5 space-y-5">
+      <h2 class="text-headline-sm text-ink">Personaliza tu código</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <span class={label}>Colores</span>
+          <div class="flex flex-wrap items-center gap-4">
+            <label class="flex items-center gap-2 text-body-md text-muted cursor-pointer">
+              <input class="w-9 h-9 rounded-lg border border-line bg-transparent cursor-pointer p-0.5" type="color" value="#000000" data-color="foreground" aria-label="Color del código" />
+              Código
+            </label>
+            <label class="flex items-center gap-2 text-body-md text-muted cursor-pointer">
+              <input class="w-9 h-9 rounded-lg border border-line bg-transparent cursor-pointer p-0.5" type="color" value="#ffffff" data-color="background" aria-label="Color del fondo" />
+              Fondo
+            </label>
+          </div>
+          <label class="flex items-center gap-2.5 cursor-pointer mt-3">
+            <input class="w-4 h-4 accent-[#0058be]" type="checkbox" data-transparent />
+            <span class="text-body-md text-ink">Fondo transparente</span>
+          </label>
+        </div>
+
+        <div>
+          <span class={label}>Forma</span>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Forma de los módulos">
+            {styles.map((s) => (
+              <button class={chip} data-qr-style={s.id} type="button" aria-pressed={s.id === 'square' ? 'true' : 'false'}>{s.label}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span class={label}>Logo en el centro (opcional)</span>
+        <div class="flex flex-wrap items-center gap-3">
+          <input class="hidden" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" data-logo-input />
+          <button class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-line text-label-lg text-ink hover:border-[#0058be] hover:text-[#0058be] transition-colors" data-logo-pick type="button">
+            <ImagePlus class="w-[18px] h-[18px]" />
+            <span data-logo-label>Añadir logo</span>
+          </button>
+          <button class="hidden items-center gap-1.5 px-3 py-2 rounded-lg text-label-md text-muted hover:text-[#ba1a1a] transition-colors [&:not(.hidden)]:inline-flex" data-logo-remove type="button">
+            <X class="w-4 h-4" /> Quitar
+          </button>
+        </div>
+        <p class="text-label-sm text-muted mt-1.5">Al añadir un logo el código usa la máxima corrección de errores para seguir leyéndose. El logo no sale de tu dispositivo.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vista previa -->
+  <aside class="lg:sticky lg:top-24 space-y-4">
+    <div class="bg-card border border-line rounded-xl p-5 space-y-4">
+      <div
+        class="relative aspect-square w-full rounded-lg border border-line overflow-hidden flex items-center justify-center bg-[length:16px_16px] bg-[linear-gradient(45deg,#eef0f6_25%,transparent_25%,transparent_75%,#eef0f6_75%),linear-gradient(45deg,#eef0f6_25%,#fff_25%,#fff_75%,#eef0f6_75%)] bg-[position:0_0,8px_8px]"
+      >
+        <img class="hidden w-full h-full object-contain" data-preview alt="Vista previa del código QR" />
+        <div class="flex flex-col items-center gap-2 text-center px-6 bg-card/90 py-6 rounded-lg" data-empty>
+          <QrCode class="w-10 h-10 text-muted" />
+          <p class="text-body-md text-muted">Rellena los datos y tu código aparecerá aquí.</p>
+        </div>
+      </div>
+
+      <div>
+        <span class={label}>Tamaño de descarga</span>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Tamaño del PNG">
+          {sizes.map((s) => (
+            <button class={chip} data-qr-size={s.id} type="button" aria-pressed={s.id === '1024' ? 'true' : 'false'}>{s.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <p class="hidden rounded-lg bg-[#fff4e5] text-[#7a4a00] px-3.5 py-2.5 text-label-md" data-note role="status"></p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand text-white text-label-lg hover:bg-brand-strong transition-colors disabled:opacity-40 disabled:pointer-events-none" data-download="png" type="button" disabled>
+          <Download class="w-[18px] h-[18px]" /> PNG
+        </button>
+        <button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-line text-label-lg text-ink hover:border-[#0058be] hover:text-[#0058be] transition-colors disabled:opacity-40 disabled:pointer-events-none" data-download="svg" type="button" disabled>
+          <Download class="w-[18px] h-[18px]" /> SVG
+        </button>
+      </div>
+      <p class="text-label-sm text-muted">El SVG es el que debes usar para imprimir: se amplía a cualquier tamaño sin perder nitidez.</p>
+    </div>
+  </aside>
+</div>
+
+<script>
+  import { initQrTool } from '../lib/qr-tool';
+  initQrTool();
+</script>

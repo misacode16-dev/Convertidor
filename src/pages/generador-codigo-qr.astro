@@ -1,0 +1,165 @@
+---
+import Layout from '../layouts/Layout.astro';
+import QrTool from '../components/QrTool.astro';
+import StepCard from '../components/StepCard.astro';
+import Faq from '../components/Faq.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE_NAME, absoluteUrl } from '../config/site';
+import { ShieldCheck } from '@lucide/astro';
+
+const url = absoluteUrl('/generador-codigo-qr');
+
+const title = 'Generador de códigos QR gratis · Enlace, WiFi, WhatsApp y más';
+const description =
+  'Crea códigos QR gratis para enlaces, WiFi, WhatsApp, contactos y más. Con colores, logo y descarga en PNG y SVG. Sin registro, sin marca de agua y sin caducidad.';
+
+const steps = [
+  { number: 1, title: 'Elige qué quieres codificar', description: 'Un enlace, un texto, los datos de tu WiFi, un chat de WhatsApp, un contacto, un correo o un teléfono.' },
+  { number: 2, title: 'Rellena los datos y personaliza', description: 'El código se actualiza mientras escribes. Cambia colores, forma y añade tu logo si quieres.' },
+  { number: 3, title: 'Descarga en PNG o SVG', description: 'PNG para web y redes, SVG para imprimir a cualquier tamaño. Pruébalo con tu móvil antes de imprimirlo.' },
+];
+
+const faq = [
+  {
+    q: '¿Es realmente gratis?',
+    a: 'Sí. No hay registro, marca de agua ni límite de códigos. Puedes crear y descargar todos los que quieras, en PNG y en SVG.',
+  },
+  {
+    q: '¿Los códigos QR caducan?',
+    a: 'No. Todo lo que pones se guarda dentro del propio dibujo del código, no en un servidor nuestro, así que funcionará mientras exista aquello a lo que apunta: tu web, tu red WiFi o tu teléfono. No dependen de que esta página siga abierta ni de ninguna suscripción.',
+  },
+  {
+    q: '¿Qué diferencia hay entre un QR estático y uno dinámico?',
+    a: 'Un QR estático lleva los datos dentro del propio código y no se puede cambiar una vez impreso. Uno dinámico apunta a un enlace intermedio que se puede editar después y cuenta los escaneos, pero necesita un servicio de pago que lo mantenga. Aquí generamos QR estáticos: son gratis, no caducan y no pasan por ningún tercero. Si necesitas cambiar el destino más adelante, usa un enlace propio que puedas redirigir.',
+  },
+  {
+    q: '¿Cómo hago un QR para que mis invitados se conecten al WiFi?',
+    a: 'Elige «WiFi», escribe el nombre exacto de tu red y la contraseña, y selecciona el tipo de seguridad (casi siempre WPA). Al escanearlo, el móvil ofrece conectarse sin escribir nada. Los datos se procesan en tu navegador y no se envían a ninguna parte.',
+  },
+  {
+    q: '¿Qué tamaño debe tener para imprimirlo?',
+    a: 'Como regla general, al menos 2 × 2 cm para escanearlo de cerca, y más grande cuanta más distancia haya: aproximadamente una décima parte de la distancia de lectura. Descarga el SVG, que se amplía sin perder nitidez, y respeta el margen blanco que lo rodea.',
+  },
+  {
+    q: '¿Puedo poner mi logo en el centro?',
+    a: 'Sí. Al añadir un logo usamos la máxima corrección de errores, que permite leer el código aunque una parte esté tapada. Aun así, comprueba siempre con tu móvil que se escanea antes de imprimir, sobre todo si el logo es grande o el texto del código es muy largo.',
+  },
+  {
+    q: '¿Por qué mi QR no se escanea?',
+    a: 'Casi siempre es por poco contraste (colores parecidos entre código y fondo), por colores invertidos con el código más claro que el fondo, por un tamaño demasiado pequeño al imprimirlo o por demasiado contenido, que genera un código muy denso. Usa un código oscuro sobre fondo claro y acorta el texto si puedes.',
+  },
+  {
+    q: '¿Se guardan mis datos?',
+    a: 'No. El código se genera en tu navegador y lo que escribes no se envía a ningún servidor. Tampoco queda guardado: si recargas la página, los campos se vacían.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Generador de códigos QR',
+    url,
+    description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: 'Generador de códigos QR', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+  },
+];
+---
+
+<Layout title={`${title} · ${SITE_NAME}`} description={description} url={url} structuredData={structuredData}>
+  <main class="flex-1 w-full max-w-[1040px] mx-auto px-4 sm:px-6 pt-[calc(72px+2rem)] pb-12 space-y-12">
+
+    <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Generador de códigos QR' }]} />
+
+    <section class="text-center flex flex-col items-center gap-3 max-w-2xl mx-auto">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft text-brand text-label-md border border-line">
+        <ShieldCheck class="w-[15px] h-[15px]" />
+        Se genera en tu navegador · Sin registro · Sin caducidad
+      </span>
+      <h1 class="text-headline-hero text-ink">Generador de códigos QR</h1>
+      <p class="text-body-lg text-muted">
+        Convierte un enlace, un texto, tu WiFi o un contacto en un código QR que se escanea con cualquier móvil. Personalízalo y descárgalo en PNG o SVG.
+      </p>
+    </section>
+
+    <QrTool />
+
+    <AdSlot format="horizontal" slot="qr-top" />
+
+    <section class="space-y-5">
+      <h2 class="text-headline-md text-ink text-center">Cómo crear un código QR en 3 pasos</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {steps.map((s) => <StepCard number={s.number} title={s.title} description={s.description} />)}
+      </div>
+    </section>
+
+    <section class="space-y-6 max-w-[960px] mx-auto">
+      <article class="space-y-2">
+        <h2 class="text-headline-sm text-ink">Qué puedes guardar en un código QR</h2>
+        <p class="text-body-md text-muted">
+          Un código QR es una forma de guardar un texto dentro de un dibujo que el móvil lee con la cámara. Según lo que
+          guardes, el teléfono hace una cosa u otra: con un <strong>enlace</strong> abre la web, con los datos de un
+          <strong>WiFi</strong> ofrece conectarse a la red sin escribir la contraseña, con un <strong>número de WhatsApp</strong> abre
+          el chat con el mensaje ya escrito, con un <strong>contacto</strong> propone añadirlo a la agenda, y con un correo o
+          un teléfono prepara el mensaje o la llamada. Elige el tipo y la herramienta construye el formato exacto que
+          esperan los móviles, escapando los caracteres especiales por ti.
+        </p>
+      </article>
+
+      <article class="space-y-2">
+        <h2 class="text-headline-sm text-ink">Códigos estáticos: gratis, sin caducidad y sin intermediarios</h2>
+        <p class="text-body-md text-muted">
+          Muchos servicios ofrecen un primer QR gratis y luego lo desactivan si no pagas, porque en realidad apunta a un
+          enlace suyo que se puede apagar. Los códigos de esta herramienta son estáticos: el contenido va dentro del
+          propio dibujo, nadie puede desactivarlo y no hay escaneos que pasen por un tercero. La contrapartida es que no se
+          pueden cambiar una vez impresos y que no cuentan cuántas veces se escanean. Para carteles, tarjetas, menús, etiquetas
+          y redes WiFi es justo lo que se necesita.
+        </p>
+      </article>
+
+      <article class="space-y-2">
+        <h2 class="text-headline-sm text-ink">Cómo conseguir que se escanee a la primera</h2>
+        <p class="text-body-md text-muted">
+          Lo que más rompe un QR es el contraste: el código debe ser claramente más oscuro que el fondo, y los códigos
+          «invertidos», claros sobre oscuro, no los leen todos los móviles. Respeta el margen blanco que lo rodea, imprímelo
+          con un tamaño suficiente para la distancia a la que se va a escanear y no lo estires ni lo deformes. Si el
+          contenido es muy largo el código se llena de módulos pequeños y cuesta más leerlo: un enlace corto
+          siempre funciona mejor. Cuando añadas un logo, mantenlo pequeño y comprueba con tu propio móvil que sigue leyéndose antes de imprimir.
+        </p>
+      </article>
+
+      <article class="space-y-2">
+        <h2 class="text-headline-sm text-ink">PNG o SVG: cuál descargar</h2>
+        <p class="text-body-md text-muted">
+          El <strong>PNG</strong> es una imagen normal, ideal para webs, presentaciones, redes sociales y documentos; puedes
+          elegir 512, 1024 o 2048 píxeles. El <strong>SVG</strong> es un dibujo vectorial: se amplía a cualquier tamaño sin
+          perder nitidez, por lo que es lo que debes pedir o entregar a una imprenta para carteles, lonas, vinilos o packaging.
+          Ambos tienen exactamente el mismo aspecto.
+        </p>
+      </article>
+    </section>
+
+    <Faq items={faq} />
+
+    <AdSlot format="horizontal" slot="qr-bottom" />
+
+  </main>
+</Layout>
