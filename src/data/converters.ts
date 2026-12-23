@@ -92,7 +92,7 @@ export const converters: Converter[] = [
       },
       {
         q: '¿Mis fotos se suben a algún servidor?',
-        a: 'No. La conversión ocurre dentro de tu navegador con tecnología WebAssembly, así que los archivos nunca salen de tu dispositivo. Puedes comprobarlo: una vez cargada la página, la herramienta sigue funcionando sin conexión a internet.',
+        a: 'No. La conversión ocurre dentro de tu navegador con tecnología WebAssembly, así que los archivos nunca salen de tu dispositivo. Puedes comprobarlo abriendo la pestaña «Red» de las herramientas de desarrollo de tu navegador: al convertir no se produce ninguna subida.',
       },
     ],
     related: ['png-a-jpg', 'jpg-a-webp', 'png-a-webp'],

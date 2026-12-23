@@ -43,7 +43,7 @@ const sourceIds = sources ?? RASTER_IDS;
 const accept = acceptFor(sourceIds);
 const maxMb = MAX_FILE_BYTES / 1024 / 1024;
 
-const defaultHint = `Hasta ${MAX_FILES} imágenes de ${maxMb} MB cada una · Se procesan en tu dispositivo, no se suben a ningún servidor`;
+
 
 const svgWidths = [
   { value: '512', label: '512 px' },
@@ -141,7 +141,6 @@ const vectorModes = [
     </div>
     <div class="space-y-1.5 text-center max-w-lg">
       <p class="text-headline-sm text-ink">{title}</p>
-      <p class="text-body-md text-muted">{hint ?? defaultHint}</p>
     </div>
     <button
       class="mt-2 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-strong text-on-brand-strong text-label-lg hover:bg-brand transition-all duration-150"

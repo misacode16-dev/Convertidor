@@ -48,15 +48,7 @@ const structuredData = [
     <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Convertidores' }]} />
 
     <section class="text-center flex flex-col items-center gap-3 max-w-2xl mx-auto">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft text-brand text-label-md border border-line">
-        <ShieldCheck class="w-[15px] h-[15px]" />
-        Se procesa en tu navegador · Sin registro · Sin límite de usos
-      </span>
       <h1 class="text-headline-hero text-ink">Todos los convertidores de imágenes</h1>
-      <p class="text-body-lg text-muted">
-        {converters.length} convertidores y un compresor. Hasta {MAX_FILES} imágenes de {maxMb} MB por tanda,
-        con descarga conjunta en .zip.
-      </p>
     </section>
 
     <!-- Compresor destacado -->
@@ -115,7 +107,6 @@ const structuredData = [
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="text-headline-sm text-ink">Generador de códigos QR</h3>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#6df5e1]/50 text-on-teal-soft text-label-sm">Nuevo</span>
             </div>
             <p class="text-body-md text-muted">
               Crea QR para enlaces, WiFi, WhatsApp y contactos, con colores y logo.
@@ -140,7 +131,6 @@ const structuredData = [
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <h3 class="text-headline-sm text-ink">Imagen a texto (OCR)</h3>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#6df5e1]/50 text-on-teal-soft text-label-sm">Nuevo</span>
             </div>
             <p class="text-body-md text-muted">
               Extrae el texto de tus imágenes en español e inglés.

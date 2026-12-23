@@ -43,5 +43,47 @@ const {
       <slot />
     </div>
     <Footer />
+
   </body>
 </html>
+
+<script>
+  // Las herramientas requieren conexión: sin internet se desactivan (atributo `inert`).
+  // `navigator.onLine` no basta (da true con wifi sin internet), así que además se
+  // hace una petición mínima a nuestro propio dominio, sin ningún dato del usuario.
+  const TOOLS = '[data-image-tool], [data-ocr-tool], [data-qr-tool], [data-video-tool]';
+  let offline = false;
+
+  function apply(isOffline: boolean): void {
+    if (isOffline === offline) return;
+    offline = isOffline;
+    document.querySelectorAll<HTMLElement>(TOOLS).forEach((tool) => {
+      tool.toggleAttribute('inert', isOffline);
+      tool.classList.toggle('opacity-50', isOffline);
+      tool.classList.toggle('grayscale', isOffline);
+    });
+  }
+
+  async function check(): Promise<void> {
+    if (!navigator.onLine) return apply(true);
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      const response = await fetch(`/favicon.svg?c=${Date.now()}`, { method: 'HEAD', cache: 'no-store', signal: controller.signal });
+      clearTimeout(timer);
+      apply(!response.ok);
+    } catch {
+      apply(true);
+    }
+  }
+
+  window.addEventListener('offline', () => apply(true));
+  window.addEventListener('online', () => void check());
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) void check();
+  });
+  setInterval(() => {
+    if (!document.hidden) void check();
+  }, 20000);
+  void check();
+</script>

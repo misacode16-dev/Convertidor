@@ -20,7 +20,7 @@ const steps = [
   {
     number: 1,
     title: 'Sube tus imágenes',
-    description: `Arrastra hasta ${MAX_FILES} archivos JPG, PNG, WebP o AVIF, de hasta ${maxMb} MB cada uno.`,
+    description: `Ya sea JPG, PNG, WebP o AVIF`,
   },
   {
     number: 2,
@@ -55,7 +55,7 @@ const faq = [
   },
   {
     q: '¿Mis imágenes se suben a algún servidor?',
-    a: 'No. Todo el proceso ocurre dentro de tu navegador mediante WebAssembly, así que los archivos no salen de tu dispositivo en ningún momento. Una vez cargada la página, la herramienta sigue funcionando aunque desconectes internet.',
+    a: 'No. Todo el proceso ocurre dentro de tu navegador mediante WebAssembly, así que los archivos no salen de tu dispositivo en ningún momento. Puedes comprobarlo en la pestaña «Red» de las herramientas de desarrollo de tu navegador: al comprimir no se produce ninguna subida.',
   },
   {
     q: '¿Hay límite de imágenes o de usos?',
@@ -110,10 +110,6 @@ const structuredData = [
     />
 
     <section class="text-center flex flex-col items-center gap-3 max-w-2xl mx-auto">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft text-brand text-label-md border border-line">
-        <ShieldCheck class="w-[15px] h-[15px]" />
-        Se procesa en tu navegador · Sin registro · Sin límite de usos
-      </span>
       <h1 class="text-headline-hero text-ink">Comprimir imágenes</h1>
       <p class="text-body-lg text-muted">
         Reduce el peso de tus archivos JPG, PNG, WebP y AVIF manteniendo la nitidez. Verás el ahorro exacto de cada imagen.

@@ -28,11 +28,12 @@ const updated = '22 de diciembre de 2026';
         para descargar desde ahí mismo. En ningún momento se envía a un servidor nuestro ni de terceros.
       </p>
       <p class="text-body-md text-muted">
-        No hace falta que nos creas: puedes comprobarlo tú mismo. Abre cualquier herramienta, espera a que
-        cargue la página y desconecta internet. Seguirá convirtiendo y comprimiendo con normalidad
-        (las herramientas que descargan un motor la primera vez que se usan, como el reconocimiento de texto
-        o el formato AVIF, necesitan haberlo descargado antes). También puedes abrir la pestaña «Red» de las herramientas de desarrollo de tu navegador y ver que
-        al convertir no se produce ninguna subida.
+        No hace falta que nos creas: puedes comprobarlo tú mismo. Abre la pestaña «Red» de las herramientas de
+        desarrollo de tu navegador, usa cualquier herramienta y verás que al convertir no se produce ninguna subida.
+        Las herramientas necesitan conexión a internet para funcionar: la web carga el programa desde nuestros
+        servidores y descarga los motores que haga falta la primera vez (como el reconocimiento de texto o el formato AVIF),
+        pero tus archivos nunca viajan en sentido contrario. Mientras la página está abierta, tu navegador hace además una
+        petición mínima y periódica a esta misma web para comprobar que sigue habiendo conexión; no lleva ningún dato tuyo.
       </p>
       <p class="text-body-md text-muted">
         Como consecuencia directa, no almacenamos tus imágenes, no las conservamos durante un tiempo,
@@ -81,16 +82,6 @@ const updated = '22 de diciembre de 2026';
         rendimiento. Antes de activarla, esta página se actualizará indicando qué proveedores intervienen y
         qué datos tratan, y se habilitará el mecanismo de consentimiento que la normativa exija. En
         cualquier caso, eso no afectaría a tus imágenes: seguirían procesándose solo en tu dispositivo.
-      </p>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-headline-sm text-ink">Tus derechos</h2>
-      <p class="text-body-md text-muted">
-        Puedes solicitar acceso, rectificación o supresión de cualquier dato personal que pudiéramos tener,
-        así como oponerte a su tratamiento. En la práctica no disponemos de datos personales tuyos que
-        podamos devolver o borrar, precisamente porque no los recogemos. Si tienes cualquier duda, escribe
-        a <a class="text-brand font-semibold hover:underline" href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>.
       </p>
     </section>
 

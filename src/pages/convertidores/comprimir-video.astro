@@ -16,7 +16,7 @@ const title = 'Comprimir vídeo online gratis · Sin subir el archivo';
 const description = `Reduce el peso de tus vídeos MP4, MOV, WebM y MKV sin subirlos a ningún servidor. Hasta ${maxMb} MB, gratis, sin marca de agua y sin límite de usos.`;
 
 const steps = [
-  { number: 1, title: 'Sube tu vídeo', description: `Arrastra un MP4, MOV, WebM o MKV de hasta ${maxMb} MB. Se procesa en tu dispositivo.` },
+  { number: 1, title: 'Sube tu vídeo', description: `Arrastra un MP4, MOV, WebM o MKV de hasta ${maxMb} MB.` },
   { number: 2, title: 'Espera unos minutos', description: 'La compresión es automática y conserva la nitidez. Si necesitas que pese aún menos, marca «Reducir más» antes de subirlo: se verá un poco menos nítido.' },
   { number: 3, title: 'Descarga el MP4', description: 'Verás el peso antes y después. Si el resultado no mejora el original, te lo decimos y conservas el tuyo.' },
 ];
@@ -89,13 +89,9 @@ const structuredData = [
     <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Convertidores', href: '/convertidores' }, { label: 'Comprimir vídeo' }]} />
 
     <section class="text-center flex flex-col items-center gap-3 max-w-2xl mx-auto">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-soft text-brand text-label-md border border-line">
-        <ShieldCheck class="w-[15px] h-[15px]" />
-        Se procesa en tu navegador · Sin registro · Sin límite de usos
-      </span>
       <h1 class="text-headline-hero text-ink">Comprimir vídeo</h1>
       <p class="text-body-lg text-muted">
-        Reduce el peso de tus vídeos MP4, MOV, WebM y MKV para enviarlos por WhatsApp, correo o redes. Tu vídeo no sale de tu dispositivo.
+        Reduce el peso de tus vídeos MP4, MOV, WebM y MKV para enviarlos por WhatsApp, correo o redes.
       </p>
     </section>
 
