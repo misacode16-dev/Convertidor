@@ -29,7 +29,7 @@ const CONVERTER_SOURCES = ['./src/pages/convertidores/[conversion].astro', './sr
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://pixelcraft.com',
+  site: 'https://pixelcraft27.com',
   // URLs sin barra final, que es lo que sirve Cloudflare Pages.
   trailingSlash: 'never',
   build: { format: 'file' },

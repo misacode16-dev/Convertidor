@@ -4,7 +4,7 @@
  */
 
 export const SITE_NAME = 'PixelCraft';
-export const SITE_URL = 'https://pixelcraft.com';
+export const SITE_URL = 'https://pixelcraft27.com';
 export const SITE_LOCALE = 'es';
 
 export const SITE_TAGLINE = 'Convierte y comprime tus imágenes al instante';
@@ -12,7 +12,7 @@ export const SITE_DESCRIPTION =
   'Convierte y comprime imágenes entre PNG, JPG, WebP, AVIF, GIF, BMP y TIFF sin subir nada a ningún servidor. Gratis, sin registro y sin límite de usos.';
 
 /** Contacto mostrado en las páginas legales. */
-export const SITE_EMAIL = 'hola@pixelcraft.com';
+export const SITE_EMAIL = 'hola@pixelcraft27.com';
 
 /** Año de inicio, usado en el aviso de copyright del footer. */
 export const SITE_YEAR = 2025;
