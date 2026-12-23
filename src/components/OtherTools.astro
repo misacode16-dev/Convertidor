@@ -1,0 +1,30 @@
+---
+/** Enlaces internos a las demás herramientas, al final de cada página de herramienta. */
+import { ArrowRight } from '@lucide/astro';
+
+const { current } = Astro.props as { current: string };
+
+const tools = [
+  { href: '/convertidores/comprimir-imagenes', title: 'Comprimir imágenes', text: 'Reduce el peso de JPG, PNG, WebP y AVIF.' },
+  { href: '/convertidores/comprimir-video', title: 'Comprimir vídeo', text: 'Haz más ligeros tus MP4, MOV, WebM y MKV.' },
+  { href: '/generador-codigo-qr', title: 'Generador de códigos QR', text: 'Crea QR de enlaces, WiFi y WhatsApp.' },
+  { href: '/imagen-a-texto', title: 'Imagen a texto (OCR)', text: 'Extrae el texto de fotos y capturas.' },
+  { href: '/convertidores', title: 'Convertidores de imagen', text: 'JPG, PNG, WebP, AVIF, GIF, SVG y más.' },
+].filter((t) => t.href !== current);
+---
+<section class="space-y-4" aria-labelledby="otras-herramientas">
+  <h2 id="otras-herramientas" class="text-headline-md text-ink">Otras herramientas de PixelCraft</h2>
+  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    {tools.map((t) => (
+      <li>
+        <a class="group flex items-center justify-between gap-3 bg-card rounded-xl border border-line p-4 hover:border-[#0058be]/60 transition-all duration-150" href={t.href}>
+          <span class="space-y-0.5">
+            <span class="block text-label-lg text-ink">{t.title}</span>
+            <span class="block text-body-md text-muted">{t.text}</span>
+          </span>
+          <ArrowRight class="w-5 h-5 shrink-0 text-muted group-hover:text-[#0058be] group-hover:translate-x-0.5 transition-all" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

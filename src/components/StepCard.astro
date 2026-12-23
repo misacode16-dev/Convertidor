@@ -2,7 +2,7 @@
 const { number, title, description } = Astro.props;
 ---
 
-<div class="bg-card border border-[#c2c6d6] rounded-xl p-6 space-y-3">
+<div id={`paso-${number}`} class="bg-card border border-[#c2c6d6] rounded-xl p-6 space-y-3 scroll-mt-24">
   <div class="w-9 h-9 rounded-full bg-soft text-brand text-[14px] leading-[20px] font-semibold flex items-center justify-center">
     {number}
   </div>

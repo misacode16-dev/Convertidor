@@ -4,8 +4,10 @@ import QrTool from '../components/QrTool.astro';
 import StepCard from '../components/StepCard.astro';
 import Faq from '../components/Faq.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import OtherTools from '../components/OtherTools.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { SITE_NAME, absoluteUrl } from '../config/site';
+import { appSchema, howToSchema } from '../lib/seo';
 import { ShieldCheck } from '@lucide/astro';
 
 const url = absoluteUrl('/generador-codigo-qr');
@@ -56,18 +58,19 @@ const faq = [
 ];
 
 const structuredData = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+  appSchema({
     name: 'Generador de códigos QR',
     url,
     description,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any',
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
-  },
+    category: 'UtilitiesApplication',
+    featureList: [
+      'QR de enlaces, texto, WiFi, WhatsApp, contactos, correo y teléfono',
+      'Colores, forma y logo personalizables',
+      'Descarga en PNG y SVG',
+      'Sin registro, sin marca de agua y sin caducidad',
+    ],
+  }),
+  howToSchema('Cómo crear un código QR gratis', url, steps),
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -154,6 +157,8 @@ const structuredData = [
     </section>
 
     <Faq items={faq} />
+
+    <OtherTools current="/generador-codigo-qr" />
 
     <AdSlot format="horizontal" slot="qr-bottom" />
 

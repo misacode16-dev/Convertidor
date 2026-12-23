@@ -69,9 +69,11 @@ const {
     try {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 6000);
-      const response = await fetch(`/favicon.svg?c=${Date.now()}`, { method: 'HEAD', cache: 'no-store', signal: controller.signal });
+      const response = await fetch(`/robots.txt?c=${Date.now()}`, { method: 'HEAD', cache: 'no-store', signal: controller.signal });
       clearTimeout(timer);
-      apply(!response.ok);
+      // Cualquier respuesta del servidor (aunque sea un 404) significa que hay conexión.
+      void response;
+      apply(false);
     } catch {
       apply(true);
     }

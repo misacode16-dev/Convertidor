@@ -1,5 +1,5 @@
 ---
-import { Menu, X, Sparkles } from '@lucide/astro';
+import { Menu, X } from '@lucide/astro';
 import { SITE_NAME } from '../config/site';
 
 const links = [
@@ -21,10 +21,8 @@ const linkInactive = 'text-label-lg text-muted hover:text-[#0058be] transition-c
 
     <!-- Logo -->
     <a href="/" class="flex items-center gap-2.5" aria-label={`${SITE_NAME}, inicio`}>
-      <span class="w-8 h-8 rounded-lg bg-brand-strong text-on-brand-strong flex items-center justify-center">
-        <Sparkles class="w-5 h-5" />
-      </span>
-      <span class="text-headline-sm text-ink tracking-tight">{SITE_NAME}</span>
+      <img src="/logo.png" alt="" width="54" height="40" class="h-10 w-auto" />
+      <span class="text-headline-sm text-ink tracking-tight">{SITE_NAME.replace(/Craft$/, '')}<span class="text-[#00b0f8]">Craft</span></span>
     </a>
 
     <!-- Menú escritorio -->

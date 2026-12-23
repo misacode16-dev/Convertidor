@@ -4,9 +4,11 @@ import VideoTool from '../../components/VideoTool.astro';
 import StepCard from '../../components/StepCard.astro';
 import Faq from '../../components/Faq.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import OtherTools from '../../components/OtherTools.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { MAX_VIDEO_BYTES } from '../../lib/limits';
 import { SITE_NAME, absoluteUrl } from '../../config/site';
+import { appSchema, howToSchema } from '../../lib/seo';
 import { ShieldCheck } from '@lucide/astro';
 
 const url = absoluteUrl('/convertidores/comprimir-video');
@@ -53,19 +55,19 @@ const faq = [
 ];
 
 const structuredData = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+  appSchema({
     name: 'Comprimir vídeo',
     url,
     description,
-    applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Any',
+    category: 'MultimediaApplication',
     browserRequirements: 'Requiere un navegador con WebCodecs (Chrome, Edge o Safari reciente)',
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
-  },
+    featureList: [
+      'Comprime vídeos MP4, MOV, WebM y MKV',
+      'Salida en MP4',
+      'Se procesa en el navegador: el vídeo no se sube',
+    ],
+  }),
+  howToSchema('Cómo comprimir un vídeo online', url, steps),
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -141,6 +143,8 @@ const structuredData = [
     </section>
 
     <Faq items={faq} />
+
+    <OtherTools current="/convertidores/comprimir-video" />
 
     <AdSlot format="horizontal" slot="video-bottom" />
 

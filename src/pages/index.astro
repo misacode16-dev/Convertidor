@@ -4,18 +4,13 @@ import Hero from '../Home/Hero.astro';
 import Tools from '../Home/Tools.astro';
 import Advantages from '../Home/Advantages.astro';
 import AdSlot from '../components/AdSlot.astro';
+import { organizationSchema, ORG_ID } from '../lib/seo';
 import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, absoluteUrl } from '../config/site';
 
 const url = absoluteUrl('/');
 
 const structuredData = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url,
-    description: SITE_DESCRIPTION,
-  },
+  organizationSchema(),
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -35,6 +30,7 @@ const structuredData = [
     browserRequirements: 'Requiere un navegador con WebAssembly',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    publisher: { '@id': ORG_ID },
   },
 ];
 ---

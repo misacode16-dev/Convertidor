@@ -4,11 +4,13 @@ import ImageTool from '../../components/ImageTool.astro';
 import StepCard from '../../components/StepCard.astro';
 import Faq from '../../components/Faq.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import OtherTools from '../../components/OtherTools.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { converters, getConverter, type Converter } from '../../data/converters';
 import { FORMATS } from '../../lib/formats';
 import { MAX_FILES, MAX_FILE_BYTES } from '../../lib/limits';
 import { SITE_NAME, absoluteUrl } from '../../config/site';
+import { appSchema, howToSchema } from '../../lib/seo';
 import { ShieldCheck, ArrowRight, ChevronRight } from '@lucide/astro';
 
 export function getStaticPaths() {
@@ -61,24 +63,29 @@ const steps = [
   },
 ];
 
+// Enlaces automáticos a otras conversiones indexables con el mismo origen o el mismo destino.
+const shown = new Set([converter.slug, ...(converter.related ?? [])]);
+const sameFrom = converters.filter((c) => c.priority && c.from === converter.from && !shown.has(c.slug)).slice(0, 5);
+const sameTo = converters.filter((c) => c.priority && c.to === converter.to && c.from !== converter.from && !shown.has(c.slug)).slice(0, 5);
+
 const related = (converter.related ?? [])
   .map((slug) => getConverter(slug))
   .filter((item): item is Converter => Boolean(item));
 
 const structuredData: Record<string, unknown>[] = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
+  appSchema({
     name: converter.h1,
     url,
     description: converter.description,
-    applicationCategory: 'MultimediaApplication',
-    operatingSystem: 'Any',
-    browserRequirements: 'Requiere un navegador con WebAssembly',
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
-  },
+    category: 'MultimediaApplication',
+    featureList: [
+      `Convierte ${from.label} a ${to.label}`,
+      `Hasta ${MAX_FILES} imágenes por vez`,
+      'Descarga individual o todo junto en un .zip',
+      'Se procesa en el navegador: los archivos no se suben',
+    ],
+  }),
+  howToSchema(`Cómo convertir ${from.label} a ${to.label}`, url, steps),
   {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -221,6 +228,21 @@ if (converter.faq?.length) {
         </p>
       </section>
     )}
+
+    {(sameFrom.length > 0 || sameTo.length > 0) && (
+      <section class="space-y-3">
+        <h2 class="text-headline-md text-ink">Más conversiones</h2>
+        <ul class="flex flex-wrap gap-2">
+          {[...sameFrom, ...sameTo].map((item) => (
+            <li>
+              <a class="inline-block px-3 py-1.5 rounded-lg border border-line bg-card text-label-lg text-ink hover:border-[#0058be]/60 hover:text-brand transition-colors" href={`/convertidores/${item.slug}`}>{item.h1}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <OtherTools current="" />
 
     <AdSlot format="horizontal" slot="converter-bottom" />
 
